@@ -1,0 +1,121 @@
+name: Render Full Briefing Video (Remotion + FFmpeg QA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: 'Optional one-time HTTPS zip URL to hydrate source and audio assets into the repo'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'episodes/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'remotion.config.ts'
+
+permissions:
+  contents: write
+
+jobs:
+  render-episode:
+    name: Render 1080p30 Procedural SVG Briefing & Master Audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Hydrate project source & audio assets (if bundle_url provided)
+        if: ${{ inputs.bundle_url != '' }}
+        env:
+          BUNDLE_URL: ${{ inputs.bundle_url }}
+        run: |
+          curl -fSL "$BUNDLE_URL" -o /tmp/studio_bundle.zip
+          unzip -o /tmp/studio_bundle.zip -d .
+          rm -f /tmp/studio_bundle.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(hallway-lag): add procedural 2D SVG Remotion studio, 15 scenes, Fish Audio VO & Freesound SFX [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ensure FFmpeg & Chromium system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+          ffmpeg -version | head -n 1
+
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript strict typecheck
+        run: npm run typecheck
+
+      - name: Master D-minor sub-drone, Fish Audio narration & Freesound SFX (-14 LUFS)
+        run: python3 scripts/master_audio.py
+
+      - name: Ensure Remotion headless Chromium
+        run: npx remotion browser ensure
+
+      - name: Render 1920x1080 30fps Remotion composition (9,741 frames)
+        run: |
+          mkdir -p episodes/hallway-lag/output
+          npx remotion render src/index.ts EpisodeComposition episodes/hallway-lag/output/video_raw.mp4 \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --image-format=jpeg \
+            --jpeg-quality=95 \
+            --concurrency=4 \
+            --log=info
+
+      - name: Mux final MP4 and run mandatory QA verification
+        run: python3 scripts/qa_verify.py
+
+      - name: Upload final_video.mp4 and QA report as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hallway-lag-final-video
+          path: |
+            episodes/hallway-lag/output/final_video.mp4
+            episodes/hallway-lag/output/qa_report.json
+          retention-days: 30
+
+      - name: Publish direct-download GitHub Release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0-hallway-lag"
+          TITLE="The Hallway Lag - Full 1080p30 Procedural Briefing (5:24)"
+          NOTES="Full 1920x1080 30fps procedural 2D SVG + Remotion survival horror briefing rendered via GitHub Actions. Style: Flat Minimalist with Heavy Lighting (LIMBO/INSIDE inspired). Voice: Fish Audio s2.1-pro-free Deep Voice (e422370a73e4439b8ccc10d58b78819b). Audio: Freesound API v2 SFX + synthesized D-minor sub-drone mastered to -14 LUFS. All mandatory QA checks verified in qa_report.json."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              episodes/hallway-lag/output/final_video.mp4 \
+              episodes/hallway-lag/output/qa_report.json \
+              --clobber
+          else
+            gh release create "$TAG" \
+              episodes/hallway-lag/output/final_video.mp4 \
+              episodes/hallway-lag/output/qa_report.json \
+              --title "$TITLE" \
+              --notes "$NOTES"
+          fi
