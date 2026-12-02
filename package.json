@@ -1,14 +1,16 @@
 {
   "name": "bradikinin-vector-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Procedural 2D SVG + Remotion deadpan survival horror briefing studio (OpenMontage-aligned, Flat Minimalist with Heavy Lighting)",
   "scripts": {
     "studio": "npx remotion studio src/index.ts",
     "typecheck": "npx tsc --noEmit",
-    "render": "npx remotion render src/index.ts EpisodeComposition episodes/hallway-lag/output/video_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+    "render": "npx remotion render src/index.ts EpisodeComposition episodes/hallway-lag/output/video_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:preview-v6": "npx remotion render src/index.ts PreviewV6 episodes/preview-v6/v6_visual_preview_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.484",
+    "@remotion/google-fonts": "^4.0.484",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "remotion": "^4.0.484"
