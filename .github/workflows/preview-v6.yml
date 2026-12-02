@@ -1,0 +1,134 @@
+name: Render v6 Visual Style Preview (15s 1080p30 + Stills)
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: 'Optional HTTPS zip URL to hydrate preview-v6 source files'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  render-preview-v6:
+    name: Render 15s v6 Visual Style Preview & Contact Sheet
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Hydrate preview-v6 source files (if patch_url provided)
+        if: ${{ inputs.patch_url != '' }}
+        env:
+          PATCH_URL: ${{ inputs.patch_url }}
+        run: |
+          curl -fSL "$PATCH_URL" -o /tmp/preview_v6_patch.zip
+          unzip -o /tmp/preview_v6_patch.zip -d .
+          rm -f /tmp/preview_v6_patch.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(preview-v6): add v6 visual style 3-shot showcase (2-bone IK, dual temp lighting, Inter 300) [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ensure FFmpeg & Chromium libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Install Node dependencies & Typecheck
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+
+      - name: Generate 15s atmospheric preview bed (with dead-air dip)
+        run: python3 scripts/preview_audio.py
+
+      - name: Ensure headless Chromium & render 450 frames (15s 1080p30)
+        run: |
+          npx remotion browser ensure
+          mkdir -p episodes/preview-v6/out
+          npx remotion render src/index.ts PreviewV6 episodes/preview-v6/out/raw.mp4 \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --image-format=jpeg \
+            --jpeg-quality=95 \
+            --concurrency=4 \
+            --log=info
+
+      - name: Mux preview audio & export full-res keyframe stills + contact sheet
+        run: |
+          ffmpeg -y -i episodes/preview-v6/out/raw.mp4 -i episodes/preview-v6/preview_bed.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart -shortest \
+            episodes/preview-v6/out/v6_visual_preview.mp4
+
+          # Export 3 full-res 1920x1080 showcase stills
+          ffmpeg -y -ss 2.4 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 episodes/preview-v6/out/shot1_moonlight_tungsten.png
+          ffmpeg -y -ss 7.8 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 episodes/preview-v6/out/shot2_stairwell_dog.png
+          ffmpeg -y -ss 13.1 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 episodes/preview-v6/out/shot3_fan_electrical_dip.png
+
+          # Export 6-panel 3x2 contact sheet (2 beats per shot)
+          ffmpeg -y -ss 1.6 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f1.png
+          ffmpeg -y -ss 3.4 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f2.png
+          ffmpeg -y -ss 6.2 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f3.png
+          ffmpeg -y -ss 8.6 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f4.png
+          ffmpeg -y -ss 11.4 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f5.png
+          ffmpeg -y -ss 13.1 -i episodes/preview-v6/out/v6_visual_preview.mp4 -vframes 1 /tmp/f6.png
+          ffmpeg -y -i /tmp/f1.png -i /tmp/f2.png -i /tmp/f3.png -i /tmp/f4.png -i /tmp/f5.png -i /tmp/f6.png \
+            -filter_complex "[0:v]scale=640:360[a];[1:v]scale=640:360[b];[2:v]scale=640:360[c];[3:v]scale=640:360[d];[4:v]scale=640:360[e];[5:v]scale=640:360[f];[a][b][c]hstack=inputs=3[top];[d][e][f]hstack=inputs=3[bot];[top][bot]vstack=inputs=2[out]" \
+            -map "[out]" episodes/preview-v6/out/v6_contact_sheet.png
+
+          ls -lh episodes/preview-v6/out/
+
+      - name: Upload preview artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: v6-visual-style-preview
+          path: episodes/preview-v6/out/
+          retention-days: 30
+
+      - name: Publish direct-download Preview Release (v6-style-preview)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v6-style-preview"
+          TITLE="v6 Visual Style Preview - 3 Showcase Shots (15s 1080p30 + Stills)"
+          NOTES="15-second 1920x1080 30fps preview showcasing all v6 visual upgrades: Cold Moonlight vs Dim Tungsten contrast, rain streaks & swaying tree shadows, passing headlights, breathing curtains, directional silver rim-lighting, watertight continuous-polygon stairs with banister shadow stripes, 2-bone analytical IK organic silhouettes, lamp-projected shadows, rotating ceiling fan slicing volumetric cone, 4-plane foreground parallax, Inter Light (300) captions, and sudden camera freeze + dead-air electrical dip."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              episodes/preview-v6/out/v6_visual_preview.mp4 \
+              episodes/preview-v6/out/v6_contact_sheet.png \
+              episodes/preview-v6/out/shot1_moonlight_tungsten.png \
+              episodes/preview-v6/out/shot2_stairwell_dog.png \
+              episodes/preview-v6/out/shot3_fan_electrical_dip.png \
+              --clobber
+          else
+            gh release create "$TAG" \
+              episodes/preview-v6/out/v6_visual_preview.mp4 \
+              episodes/preview-v6/out/v6_contact_sheet.png \
+              episodes/preview-v6/out/shot1_moonlight_tungsten.png \
+              episodes/preview-v6/out/shot2_stairwell_dog.png \
+              episodes/preview-v6/out/shot3_fan_electrical_dip.png \
+              --title "$TITLE" \
+              --notes "$NOTES"
+          fi
