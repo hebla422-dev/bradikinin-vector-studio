@@ -1,0 +1,1597 @@
+{
+  "episode_slug": "hallway-lag",
+  "title": "The Hallway Lag \u2014 Residential Corridor Protocol",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_frames": 9741,
+  "total_duration_sec": 324.7,
+  "voice_model": {
+    "provider": "fish_audio",
+    "model": "s2.1-pro-free",
+    "reference_id": "e422370a73e4439b8ccc10d58b78819b",
+    "voice_name": "Deep Voice",
+    "speed": 0.94
+  },
+  "dead_air_windows": [
+    {
+      "reason": "narrator_slip_lamp_dip",
+      "scene_id": "Scene11_NarratorSlip",
+      "start_sec": 236.1943,
+      "end_sec": 238.5943
+    },
+    {
+      "reason": "final_reveal_silence",
+      "scene_id": "Scene15_ClosingSilence",
+      "start_sec": 321.2288,
+      "end_sec": 324.7
+    }
+  ],
+  "lamp_dip_windows": [
+    {
+      "scene_id": "Scene07_Rule4Pupils",
+      "local_start_sec": 13.5,
+      "local_end_sec": 15.2,
+      "min_opacity": 0.62
+    },
+    {
+      "scene_id": "Scene10_Divergence",
+      "local_start_sec": 8.0,
+      "local_end_sec": 9.6,
+      "min_opacity": 0.6
+    },
+    {
+      "scene_id": "Scene11_NarratorSlip",
+      "local_start_sec": 15.3943,
+      "local_end_sec": 17.7943,
+      "min_opacity": 0.56
+    }
+  ],
+  "scenes": [
+    {
+      "index": 1,
+      "id": "Scene01_ColdOpen",
+      "title": "Cold Open \u2014 Quarter-Step Dim",
+      "start_frame": 0,
+      "duration_frames": 588,
+      "start_sec": 0.0,
+      "duration_sec": 19.6,
+      "tension": 0.25,
+      "crimson_wash": 0.0,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/01_cold_open.mp3",
+          "local_start_sec": 0.8,
+          "global_start_sec": 0.8,
+          "duration_sec": 17.9984,
+          "text": "If the hallway bulb outside your bedroom dims by a quarter-step tonight while every other room stays steady, do not walk out to check the breaker. Stay seated on the edge of the mattress. Rest both palms flat against your knees, and count four full seconds before you inhale."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "lamp_hum",
+          "file": "episodes/hallway-lag/audio/sfx/lamp_hum.mp3",
+          "global_start_sec": 0.2,
+          "local_start_sec": 0.2,
+          "gain_db": -22,
+          "duration_sec": 8.0,
+          "fade_in": 0.5,
+          "fade_out": 2.0
+        },
+        {
+          "slug": "fabric_rustle",
+          "file": "episodes/hallway-lag/audio/sfx/fabric_rustle.mp3",
+          "global_start_sec": 9.8,
+          "local_start_sec": 9.8,
+          "gain_db": -16,
+          "duration_sec": 0.9,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "If the hallway bulb outside your bedroom",
+            "dims by a quarter-step tonight while"
+          ],
+          "start_sec": 0.8,
+          "end_sec": 5.673,
+          "start_frame": 24,
+          "end_frame": 170,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "every other room stays steady,",
+            "do not walk out to check the breaker."
+          ],
+          "start_sec": 5.753,
+          "end_sec": 10.082,
+          "start_frame": 173,
+          "end_frame": 302,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Stay seated on the edge of the mattress."
+          ],
+          "start_sec": 10.162,
+          "end_sec": 12.86,
+          "start_frame": 305,
+          "end_frame": 386,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Rest both palms flat against your knees,",
+            "and count four full seconds before you"
+          ],
+          "start_sec": 12.94,
+          "end_sec": 17.933,
+          "start_frame": 388,
+          "end_frame": 538,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "inhale."
+          ],
+          "start_sec": 18.013,
+          "end_sec": 18.948,
+          "start_frame": 540,
+          "end_frame": 568,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "Scene02_Baseline",
+      "title": "Household Baseline \u2014 The Third Floorboard",
+      "start_frame": 588,
+      "duration_frames": 578,
+      "start_sec": 19.6,
+      "duration_sec": 19.2667,
+      "tension": 0.3,
+      "crimson_wash": 0.0,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/02_baseline.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 20.0,
+          "duration_sec": 18.1551,
+          "text": "Residential corridors rarely change overnight. You know the exact bend of the third floorboard, the draft beneath the bathroom door, and the pitch of the furnace cycling on. Whatever occupies the blind spot behind an interior frame learns that same domestic rhythm first."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "floor_creak",
+          "file": "episodes/hallway-lag/audio/sfx/floor_creak.mp3",
+          "global_start_sec": 23.8,
+          "local_start_sec": 4.2,
+          "gain_db": -15,
+          "duration_sec": 1.14,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        },
+        {
+          "slug": "clock_tick",
+          "file": "episodes/hallway-lag/audio/sfx/clock_tick.mp3",
+          "global_start_sec": 20.1,
+          "local_start_sec": 0.5,
+          "gain_db": -24,
+          "duration_sec": 8.0,
+          "fade_in": 1.0,
+          "fade_out": 1.5
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Residential corridors rarely change",
+            "overnight."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.48,
+          "start_frame": 12,
+          "end_frame": 104,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "You know the exact bend of the third",
+            "floorboard,"
+          ],
+          "start_sec": 3.56,
+          "end_sec": 6.764,
+          "start_frame": 107,
+          "end_frame": 203,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "the draft beneath the bathroom door,",
+            "and the pitch of the furnace cycling on."
+          ],
+          "start_sec": 6.844,
+          "end_sec": 11.845,
+          "start_frame": 205,
+          "end_frame": 355,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Whatever occupies the blind spot behind",
+            "an interior frame learns that same"
+          ],
+          "start_sec": 11.925,
+          "end_sec": 16.74,
+          "start_frame": 358,
+          "end_frame": 502,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "domestic rhythm first."
+          ],
+          "start_sec": 16.82,
+          "end_sec": 18.705,
+          "start_frame": 505,
+          "end_frame": 561,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "Scene03_Rule1Shadow",
+      "title": "Rule 1 \u2014 The 0.4-Second Shadow Lag",
+      "start_frame": 1166,
+      "duration_frames": 689,
+      "start_sec": 38.8667,
+      "duration_sec": 22.9667,
+      "tension": 0.42,
+      "crimson_wash": 0.04,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/03_rule1_shadow.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 39.2667,
+          "duration_sec": 21.7339,
+          "text": "Rule one. Watch the floorboard seam whenever a figure passes the hall lamp. A human shadow stops the instant the heel meets wood. If the silhouette beneath the frame settles four-tenths of a second late, keep your stride steady and re-enter your room. Leave the upper chain unhooked. Fasten only the lower deadbolt."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "footsteps_walk",
+          "file": "episodes/hallway-lag/audio/sfx/footsteps_walk.mp3",
+          "global_start_sec": 41.6667,
+          "local_start_sec": 2.8,
+          "gain_db": -15,
+          "duration_sec": 4.0,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        },
+        {
+          "slug": "door_latch",
+          "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+          "global_start_sec": 58.4667,
+          "local_start_sec": 19.6,
+          "gain_db": -13,
+          "duration_sec": 1.29,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule one."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 1.26,
+          "start_frame": 12,
+          "end_frame": 38,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Watch the floorboard seam whenever a",
+            "figure passes the hall lamp."
+          ],
+          "start_sec": 1.34,
+          "end_sec": 5.644,
+          "start_frame": 40,
+          "end_frame": 169,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "A human shadow stops the instant the",
+            "heel meets wood."
+          ],
+          "start_sec": 5.724,
+          "end_sec": 9.277,
+          "start_frame": 172,
+          "end_frame": 278,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "If the silhouette beneath the frame",
+            "settles four-tenths of a second late,"
+          ],
+          "start_sec": 9.357,
+          "end_sec": 14.162,
+          "start_frame": 281,
+          "end_frame": 425,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "keep your stride steady and re-enter",
+            "your room."
+          ],
+          "start_sec": 14.242,
+          "end_sec": 17.419,
+          "start_frame": 427,
+          "end_frame": 523,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Leave the upper chain unhooked."
+          ],
+          "start_sec": 17.499,
+          "end_sec": 19.736,
+          "start_frame": 525,
+          "end_frame": 592,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Fasten only the lower deadbolt."
+          ],
+          "start_sec": 19.816,
+          "end_sec": 22.284,
+          "start_frame": 594,
+          "end_frame": 669,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "Scene04_Rule2Breathing",
+      "title": "Rule 2 \u2014 Synchronized Breathing Cadence",
+      "start_frame": 1855,
+      "duration_frames": 661,
+      "start_sec": 61.8333,
+      "duration_sec": 22.0333,
+      "tension": 0.5,
+      "crimson_wash": 0.06,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/04_rule2_breathing.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 62.2333,
+          "duration_sec": 20.7151,
+          "text": "Rule two. Never press your ear against a closed door to check the hallway. Listen from the center of the room and count your own exhalations. If the faint current under the threshold rises and falls in exact lockstep with your chest, hold your breath for six seconds. Watch whether the corridor stops at two."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "floor_creak",
+          "file": "episodes/hallway-lag/audio/sfx/floor_creak.mp3",
+          "global_start_sec": 75.3333,
+          "local_start_sec": 13.5,
+          "gain_db": -18,
+          "duration_sec": 1.14,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule two."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 1.248,
+          "start_frame": 12,
+          "end_frame": 37,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Never press your ear against a closed",
+            "door to check the hallway."
+          ],
+          "start_sec": 1.328,
+          "end_sec": 5.514,
+          "start_frame": 40,
+          "end_frame": 165,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Listen from the center of the room and",
+            "count your own exhalations."
+          ],
+          "start_sec": 5.594,
+          "end_sec": 9.905,
+          "start_frame": 168,
+          "end_frame": 297,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "If the faint current under the threshold",
+            "rises and falls in exact lockstep with"
+          ],
+          "start_sec": 9.985,
+          "end_sec": 15.099,
+          "start_frame": 300,
+          "end_frame": 453,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "your chest,",
+            "hold your breath for six seconds."
+          ],
+          "start_sec": 15.179,
+          "end_sec": 18.191,
+          "start_frame": 455,
+          "end_frame": 546,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Watch whether the corridor stops at two."
+          ],
+          "start_sec": 18.271,
+          "end_sec": 21.265,
+          "start_frame": 548,
+          "end_frame": 638,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "Scene05_HumanAnchor",
+      "title": "Human Anchor \u2014 2:14 AM at the Drywall",
+      "start_frame": 2516,
+      "duration_frames": 691,
+      "start_sec": 83.8667,
+      "duration_sec": 23.0333,
+      "tension": 0.46,
+      "crimson_wash": 0.03,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/05_human_anchor.mp3",
+          "local_start_sec": 0.5,
+          "global_start_sec": 84.3667,
+          "duration_sec": 21.6294,
+          "text": "If you keep a dog in the house, watch its posture around two in the morning. It will not bark. It will sit upright facing an empty stretch of hallway plaster, ears low, chin resting neatly on the carpet, waiting for keys to drop. Glance once out the bedroom window. Note which side of the street keeps its porch lights off."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "clock_tick",
+          "file": "episodes/hallway-lag/audio/sfx/clock_tick.mp3",
+          "global_start_sec": 84.8667,
+          "local_start_sec": 1.0,
+          "gain_db": -25,
+          "duration_sec": 8.0,
+          "fade_in": 1.0,
+          "fade_out": 2.0
+        },
+        {
+          "slug": "fabric_rustle",
+          "file": "episodes/hallway-lag/audio/sfx/fabric_rustle.mp3",
+          "global_start_sec": 98.3667,
+          "local_start_sec": 14.5,
+          "gain_db": -19,
+          "duration_sec": 0.9,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "If you keep a dog in the house,",
+            "watch its posture around two in the"
+          ],
+          "start_sec": 0.5,
+          "end_sec": 4.819,
+          "start_frame": 15,
+          "end_frame": 145,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "morning.",
+            "It will not bark."
+          ],
+          "start_sec": 4.899,
+          "end_sec": 6.713,
+          "start_frame": 147,
+          "end_frame": 201,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "It will sit upright facing an empty",
+            "stretch of hallway plaster,"
+          ],
+          "start_sec": 6.793,
+          "end_sec": 10.868,
+          "start_frame": 204,
+          "end_frame": 326,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "ears low,",
+            "chin resting neatly on the carpet,"
+          ],
+          "start_sec": 10.948,
+          "end_sec": 13.862,
+          "start_frame": 328,
+          "end_frame": 416,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "waiting for keys to drop."
+          ],
+          "start_sec": 13.942,
+          "end_sec": 15.756,
+          "start_frame": 418,
+          "end_frame": 473,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Glance once out the bedroom window."
+          ],
+          "start_sec": 15.836,
+          "end_sec": 18.261,
+          "start_frame": 475,
+          "end_frame": 548,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Note which side of the street keeps its",
+            "porch lights off."
+          ],
+          "start_sec": 18.341,
+          "end_sec": 22.279,
+          "start_frame": 550,
+          "end_frame": 668,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "Scene06_Rule3Cadence",
+      "title": "Rule 3 \u2014 Identical Domestic Sentence",
+      "start_frame": 3207,
+      "duration_frames": 705,
+      "start_sec": 106.9,
+      "duration_sec": 23.5,
+      "tension": 0.56,
+      "crimson_wash": 0.08,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/06_rule3_cadence.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 107.3,
+          "duration_sec": 22.2824,
+          "text": "Rule three. If a familiar voice calls from the kitchen asking whether you locked the back patio, do not answer yes or no. Listen for natural hesitation. A half-asleep relative stumbles over small syllables. This voice reproduces an exact sentence you heard last Tuesday, down to the same quiet intake before the final word."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "footsteps",
+          "file": "episodes/hallway-lag/audio/sfx/footsteps.mp3",
+          "global_start_sec": 108.7,
+          "local_start_sec": 1.8,
+          "gain_db": -18,
+          "duration_sec": 5.0,
+          "fade_in": 0.05,
+          "fade_out": 1.2
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule three.",
+            "If a familiar voice calls from the"
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.53,
+          "start_frame": 12,
+          "end_frame": 106,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "kitchen asking whether you locked the",
+            "back patio,"
+          ],
+          "start_sec": 3.61,
+          "end_sec": 6.929,
+          "start_frame": 108,
+          "end_frame": 208,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "do not answer yes or no."
+          ],
+          "start_sec": 7.009,
+          "end_sec": 8.818,
+          "start_frame": 210,
+          "end_frame": 265,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Listen for natural hesitation."
+          ],
+          "start_sec": 8.898,
+          "end_sec": 11.084,
+          "start_frame": 267,
+          "end_frame": 333,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "A half-asleep relative stumbles over",
+            "small syllables."
+          ],
+          "start_sec": 11.164,
+          "end_sec": 14.734,
+          "start_frame": 335,
+          "end_frame": 442,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "This voice reproduces an exact sentence",
+            "you heard last Tuesday,"
+          ],
+          "start_sec": 14.814,
+          "end_sec": 19.015,
+          "start_frame": 444,
+          "end_frame": 570,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "down to the same quiet intake before the",
+            "final word."
+          ],
+          "start_sec": 19.095,
+          "end_sec": 22.832,
+          "start_frame": 573,
+          "end_frame": 685,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "Scene07_Rule4Pupils",
+      "title": "Rule 4 \u2014 Two-Inch Crack, Zero Dilation",
+      "start_frame": 3912,
+      "duration_frames": 722,
+      "start_sec": 130.4,
+      "duration_sec": 24.0667,
+      "tension": 0.74,
+      "crimson_wash": 0.16,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/07_rule4_pupils.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 130.8,
+          "duration_sec": 22.8571,
+          "text": "Rule four. If the bedroom door stands ajar by two inches and a face remains still on the dark side, turn your bedside lamp one click brighter without staring directly forward. A human iris contracts in under three hundred milliseconds. If the silhouette neither blinks nor tilts away from the beam, lower your eyes to the floor."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "door_latch",
+          "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+          "global_start_sec": 136.8,
+          "local_start_sec": 6.4,
+          "gain_db": -15,
+          "duration_sec": 0.8,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        },
+        {
+          "slug": "electrical_hum",
+          "file": "episodes/hallway-lag/audio/sfx/electrical_hum.mp3",
+          "global_start_sec": 137.4,
+          "local_start_sec": 7.0,
+          "gain_db": -20,
+          "duration_sec": 5.1,
+          "fade_in": 0.3,
+          "fade_out": 1.0
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule four."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 1.339,
+          "start_frame": 12,
+          "end_frame": 40,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "If the bedroom door stands ajar by two",
+            "inches and a face remains still on the"
+          ],
+          "start_sec": 1.419,
+          "end_sec": 6.56,
+          "start_frame": 43,
+          "end_frame": 197,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "dark side,",
+            "turn your bedside lamp one click"
+          ],
+          "start_sec": 6.64,
+          "end_sec": 9.616,
+          "start_frame": 199,
+          "end_frame": 288,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "brighter without staring directly",
+            "forward."
+          ],
+          "start_sec": 9.696,
+          "end_sec": 12.608,
+          "start_frame": 291,
+          "end_frame": 378,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "A human iris contracts in under three",
+            "hundred milliseconds."
+          ],
+          "start_sec": 12.688,
+          "end_sec": 16.683,
+          "start_frame": 381,
+          "end_frame": 500,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "If the silhouette neither blinks nor",
+            "tilts away from the beam,"
+          ],
+          "start_sec": 16.763,
+          "end_sec": 20.949,
+          "start_frame": 503,
+          "end_frame": 628,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "lower your eyes to the floor."
+          ],
+          "start_sec": 21.029,
+          "end_sec": 23.407,
+          "start_frame": 631,
+          "end_frame": 702,
+          "crimson": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "Scene08_Rule5Knocks",
+      "title": "Rule 5 \u2014 Three Shoulder-Height Wall Taps",
+      "start_frame": 4634,
+      "duration_frames": 673,
+      "start_sec": 154.4667,
+      "duration_sec": 22.4333,
+      "tension": 0.78,
+      "crimson_wash": 0.14,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/08_rule5_knocks.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 154.8667,
+          "duration_sec": 21.1069,
+          "text": "Rule five. Expect three soft taps at shoulder height along the hallway drywall, never against the door panel itself. Do not knock back, and do not switch off your bedside lamp to hide. Darkness removes the only boundary keeping the corridor geometry separate from your floor. Stay inside the cone of light."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "wall_knocks",
+          "file": "episodes/hallway-lag/audio/sfx/wall_knocks.mp3",
+          "global_start_sec": 156.6667,
+          "local_start_sec": 2.2,
+          "gain_db": -13,
+          "duration_sec": 4.2,
+          "fade_in": 0.05,
+          "fade_out": 0.8
+        },
+        {
+          "slug": "floor_creak",
+          "file": "episodes/hallway-lag/audio/sfx/floor_creak.mp3",
+          "global_start_sec": 170.4667,
+          "local_start_sec": 16.0,
+          "gain_db": -16,
+          "duration_sec": 1.14,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule five.",
+            "Expect three soft taps at shoulder"
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.499,
+          "start_frame": 12,
+          "end_frame": 105,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "height along the hallway drywall,",
+            "never against the door panel itself."
+          ],
+          "start_sec": 3.579,
+          "end_sec": 8.267,
+          "start_frame": 107,
+          "end_frame": 248,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Do not knock back,",
+            "and do not switch off your bedside lamp"
+          ],
+          "start_sec": 8.347,
+          "end_sec": 12.272,
+          "start_frame": 250,
+          "end_frame": 368,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "to hide.",
+            "Darkness removes the only boundary"
+          ],
+          "start_sec": 12.352,
+          "end_sec": 15.324,
+          "start_frame": 371,
+          "end_frame": 460,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "keeping the corridor geometry separate",
+            "from your floor."
+          ],
+          "start_sec": 15.404,
+          "end_sec": 19.138,
+          "start_frame": 462,
+          "end_frame": 574,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Stay inside the cone of light."
+          ],
+          "start_sec": 19.218,
+          "end_sec": 21.657,
+          "start_frame": 577,
+          "end_frame": 650,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "Scene09_GroundingInfrasound",
+      "title": "Disruption 1 \u2014 1978 Trials & 18.9 Hz Resonance",
+      "start_frame": 5307,
+      "duration_frames": 820,
+      "start_sec": 176.9,
+      "duration_sec": 27.3333,
+      "tension": 0.58,
+      "crimson_wash": 0.05,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/09_grounding_infrasound.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 177.3,
+          "duration_sec": 26.2269,
+          "text": "Municipal housing memos classify these reports as acoustic distortion. Following nineteen seventy-eight isolation trials, engineers showed that residential corridors between nine and fourteen feet long can trap an eighteen-point-nine-hertz standing wave from furnace blowers, matching the resonant frequency of the human eye and triggering peripheral shadow figures alongside sudden dread."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "electrical_hum",
+          "file": "episodes/hallway-lag/audio/sfx/electrical_hum.mp3",
+          "global_start_sec": 184.9,
+          "local_start_sec": 8.0,
+          "gain_db": -19,
+          "duration_sec": 5.1,
+          "fade_in": 0.8,
+          "fade_out": 1.2
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Municipal housing memos classify these",
+            "reports as acoustic distortion."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 5.071,
+          "start_frame": 12,
+          "end_frame": 152,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Following nineteen seventy-eight",
+            "isolation trials,"
+          ],
+          "start_sec": 5.151,
+          "end_sec": 8.556,
+          "start_frame": 155,
+          "end_frame": 257,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "engineers showed that residential",
+            "corridors between nine and fourteen feet"
+          ],
+          "start_sec": 8.636,
+          "end_sec": 13.56,
+          "start_frame": 259,
+          "end_frame": 407,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "long can trap an",
+            "eighteen-point-nine-hertz standing wave"
+          ],
+          "start_sec": 13.64,
+          "end_sec": 17.425,
+          "start_frame": 409,
+          "end_frame": 523,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "from furnace blowers,",
+            "matching the resonant frequency of the"
+          ],
+          "start_sec": 17.505,
+          "end_sec": 21.542,
+          "start_frame": 525,
+          "end_frame": 646,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "human eye and triggering peripheral",
+            "shadow figures alongside sudden dread."
+          ],
+          "start_sec": 21.622,
+          "end_sec": 26.777,
+          "start_frame": 649,
+          "end_frame": 803,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "Scene10_Divergence",
+      "title": "The Acoustic Divergence \u2014 74 Kilograms",
+      "start_frame": 6127,
+      "duration_frames": 497,
+      "start_sec": 204.2333,
+      "duration_sec": 16.5667,
+      "tension": 0.84,
+      "crimson_wash": 0.2,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/10_divergence.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 204.6333,
+          "duration_sec": 15.2555,
+          "text": "Standing waves explain an uneasy corridor. They do not explain a seventy-four-kilogram depression on the third oak tread outside your threshold, or why a draft in an empty hallway pauses two seconds after you stop breathing."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "footsteps_walk",
+          "file": "episodes/hallway-lag/audio/sfx/footsteps_walk.mp3",
+          "global_start_sec": 209.0333,
+          "local_start_sec": 4.8,
+          "gain_db": -13,
+          "duration_sec": 4.0,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Standing waves explain an uneasy",
+            "corridor."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.295,
+          "start_frame": 12,
+          "end_frame": 99,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "They do not explain a",
+            "seventy-four-kilogram depression on the"
+          ],
+          "start_sec": 3.375,
+          "end_sec": 7.473,
+          "start_frame": 101,
+          "end_frame": 224,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "third oak tread outside your threshold,",
+            "or why a draft in an empty hallway"
+          ],
+          "start_sec": 7.553,
+          "end_sec": 12.474,
+          "start_frame": 227,
+          "end_frame": 374,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "pauses two seconds after you stop",
+            "breathing."
+          ],
+          "start_sec": 12.554,
+          "end_sec": 15.806,
+          "start_frame": 377,
+          "end_frame": 474,
+          "crimson": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "Scene11_NarratorSlip",
+      "title": "Disruption 2 \u2014 Deadpan Narrator Slip & Dead-Air Dip",
+      "start_frame": 6624,
+      "duration_frames": 757,
+      "start_sec": 220.8,
+      "duration_sec": 25.2333,
+      "tension": 0.98,
+      "crimson_wash": 0.25,
+      "slip_window": {
+        "local_start_sec": 15.3943,
+        "local_end_sec": 17.7943,
+        "local_start_frame": 462,
+        "local_end_frame": 534,
+        "global_start_sec": 236.1943,
+        "global_end_sec": 238.5943
+      },
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/11a_narrator_slip.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 221.2,
+          "duration_sec": 14.9943,
+          "text": "If the hallway remains silent for eleven consecutive minutes, you may assume the corridor has cleared, unless the upper slide-chain was left unlatched on your side while someone held the lower bolt from mine before you ever finished counting to four."
+        },
+        {
+          "file": "episodes/hallway-lag/audio/voice/11b_resume_posture.mp3",
+          "local_start_sec": 17.7943,
+          "global_start_sec": 238.5943,
+          "duration_sec": 6.4261,
+          "text": "Resume standard posture. Keep both feet on the floor until pale light reaches the windowsill."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "door_latch",
+          "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+          "global_start_sec": 232.0,
+          "local_start_sec": 11.2,
+          "gain_db": -12,
+          "duration_sec": 1.2,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "If the hallway remains silent for eleven",
+            "consecutive minutes,"
+          ],
+          "start_sec": 0.4,
+          "end_sec": 4.013,
+          "start_frame": 12,
+          "end_frame": 120,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "you may assume the corridor has cleared,",
+            "unless the upper slide-chain was left"
+          ],
+          "start_sec": 4.093,
+          "end_sec": 8.656,
+          "start_frame": 123,
+          "end_frame": 260,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "unlatched on your side while someone",
+            "held the lower bolt from mine before you"
+          ],
+          "start_sec": 8.736,
+          "end_sec": 13.244,
+          "start_frame": 262,
+          "end_frame": 397,
+          "crimson": true
+        },
+        {
+          "lines": [
+            "ever finished counting to four."
+          ],
+          "start_sec": 13.324,
+          "end_sec": 15.544,
+          "start_frame": 400,
+          "end_frame": 466,
+          "crimson": true
+        },
+        {
+          "lines": [
+            "Resume standard posture."
+          ],
+          "start_sec": 17.794,
+          "end_sec": 19.586,
+          "start_frame": 534,
+          "end_frame": 588,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Keep both feet on the floor until pale",
+            "light reaches the windowsill."
+          ],
+          "start_sec": 19.666,
+          "end_sec": 24.37,
+          "start_frame": 590,
+          "end_frame": 731,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "Scene12_DawnWindow",
+      "title": "4:10 to 4:50 AM \u2014 Pressure Releases",
+      "start_frame": 7381,
+      "duration_frames": 667,
+      "start_sec": 246.0333,
+      "duration_sec": 22.2333,
+      "tension": 0.4,
+      "crimson_wash": 0.0,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/12_dawn_window.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 246.4333,
+          "duration_sec": 21.1069,
+          "text": "Between four-ten and four-fifty in the morning, the corridor begins to release its pressure. The overhead bulb completes its last slow swing and hangs plumb. Floating dust drifts straight downward instead of leaning toward the doorframe, and the extra shadow withdraws cleanly into the baseboard seam."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "floor_creak",
+          "file": "episodes/hallway-lag/audio/sfx/floor_creak.mp3",
+          "global_start_sec": 261.8333,
+          "local_start_sec": 15.8,
+          "gain_db": -19,
+          "duration_sec": 1.14,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Between four-ten and four-fifty in the",
+            "morning,"
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.729,
+          "start_frame": 12,
+          "end_frame": 112,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "the corridor begins to release its",
+            "pressure."
+          ],
+          "start_sec": 3.809,
+          "end_sec": 6.94,
+          "start_frame": 114,
+          "end_frame": 208,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "The overhead bulb completes its last",
+            "slow swing and hangs plumb."
+          ],
+          "start_sec": 7.02,
+          "end_sec": 11.463,
+          "start_frame": 211,
+          "end_frame": 344,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Floating dust drifts straight downward",
+            "instead of leaning toward the doorframe,"
+          ],
+          "start_sec": 11.543,
+          "end_sec": 16.97,
+          "start_frame": 346,
+          "end_frame": 509,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "and the extra shadow withdraws cleanly",
+            "into the baseboard seam."
+          ],
+          "start_sec": 17.05,
+          "end_sec": 21.657,
+          "start_frame": 512,
+          "end_frame": 650,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "Scene13_MorningVerification",
+      "title": "Morning Verification \u2014 Cold Plaster and Cedar",
+      "start_frame": 8048,
+      "duration_frames": 620,
+      "start_sec": 268.2667,
+      "duration_sec": 20.6667,
+      "tension": 0.16,
+      "crimson_wash": 0.0,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/13_morning_verification.mp3",
+          "local_start_sec": 0.4,
+          "global_start_sec": 268.6667,
+          "duration_sec": 19.5396,
+          "text": "At sunrise, turn the lower deadbolt once. The hallway smells only of cold plaster and dry cedar. The dog stretches, crosses the third floorboard without pausing, and drinks from its dish. Every rule worked as documented. You kept your composure, and you are unharmed."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "door_latch",
+          "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+          "global_start_sec": 269.5667,
+          "local_start_sec": 1.3,
+          "gain_db": -14,
+          "duration_sec": 1.2,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        },
+        {
+          "slug": "morning_air",
+          "file": "episodes/hallway-lag/audio/sfx/morning_air.mp3",
+          "global_start_sec": 268.7667,
+          "local_start_sec": 0.5,
+          "gain_db": -22,
+          "duration_sec": 19.0,
+          "fade_in": 2.0,
+          "fade_out": 2.0
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "At sunrise,",
+            "turn the lower deadbolt once."
+          ],
+          "start_sec": 0.4,
+          "end_sec": 3.388,
+          "start_frame": 12,
+          "end_frame": 102,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "The hallway smells only of cold plaster",
+            "and dry cedar."
+          ],
+          "start_sec": 3.468,
+          "end_sec": 7.322,
+          "start_frame": 104,
+          "end_frame": 220,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "The dog stretches,",
+            "crosses the third floorboard without"
+          ],
+          "start_sec": 7.402,
+          "end_sec": 11.324,
+          "start_frame": 222,
+          "end_frame": 340,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "pausing,",
+            "and drinks from its dish."
+          ],
+          "start_sec": 11.404,
+          "end_sec": 13.924,
+          "start_frame": 342,
+          "end_frame": 418,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Every rule worked as documented."
+          ],
+          "start_sec": 14.004,
+          "end_sec": 16.459,
+          "start_frame": 420,
+          "end_frame": 494,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "You kept your composure,",
+            "and you are unharmed."
+          ],
+          "start_sec": 16.539,
+          "end_sec": 20.09,
+          "start_frame": 496,
+          "end_frame": 603,
+          "crimson": false
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "Scene14_ScaleReveal",
+      "title": "Scale Reveal \u2014 Seven Lamps Across the Street",
+      "start_frame": 8668,
+      "duration_frames": 650,
+      "start_sec": 288.9333,
+      "duration_sec": 21.6667,
+      "tension": 0.8,
+      "crimson_wash": 0.12,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/14_scale_reveal.mp3",
+          "local_start_sec": 0.5,
+          "global_start_sec": 289.4333,
+          "duration_sec": 20.062,
+          "text": "Before you pour coffee, part the front curtain and look down your street. Every porch lamp on the odd-numbered side of the block is still switched off. Behind seven living-room windows across the road, a single bedside lamp is burning in broad daylight, and not one front door has its upper chain fastened."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "fabric_rustle",
+          "file": "episodes/hallway-lag/audio/sfx/fabric_rustle.mp3",
+          "global_start_sec": 290.5333,
+          "local_start_sec": 1.6,
+          "gain_db": -15,
+          "duration_sec": 0.93,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        },
+        {
+          "slug": "morning_air",
+          "file": "episodes/hallway-lag/audio/sfx/morning_air.mp3",
+          "global_start_sec": 288.9333,
+          "local_start_sec": 0.0,
+          "gain_db": -24,
+          "duration_sec": 11.0,
+          "fade_in": 0.05,
+          "fade_out": 3.5
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Before you pour coffee,",
+            "part the front curtain and look down"
+          ],
+          "start_sec": 0.5,
+          "end_sec": 4.348,
+          "start_frame": 15,
+          "end_frame": 130,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "your street."
+          ],
+          "start_sec": 4.428,
+          "end_sec": 5.435,
+          "start_frame": 133,
+          "end_frame": 163,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Every porch lamp on the odd-numbered",
+            "side of the block is still switched off."
+          ],
+          "start_sec": 5.515,
+          "end_sec": 10.391,
+          "start_frame": 165,
+          "end_frame": 312,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "Behind seven living-room windows across",
+            "the road,"
+          ],
+          "start_sec": 10.471,
+          "end_sec": 13.654,
+          "start_frame": 314,
+          "end_frame": 410,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "a single bedside lamp is burning in",
+            "broad daylight,"
+          ],
+          "start_sec": 13.734,
+          "end_sec": 17.038,
+          "start_frame": 412,
+          "end_frame": 511,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "and not one front door has its upper",
+            "chain fastened."
+          ],
+          "start_sec": 17.118,
+          "end_sec": 20.712,
+          "start_frame": 514,
+          "end_frame": 621,
+          "crimson": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "Scene15_ClosingSilence",
+      "title": "Closing \u2014 The Nine O'Clock Meter Crew",
+      "start_frame": 9318,
+      "duration_frames": 423,
+      "start_sec": 310.6,
+      "duration_sec": 14.1,
+      "tension": 0.88,
+      "crimson_wash": 0.16,
+      "slip_window": null,
+      "audio_clips": [
+        {
+          "file": "episodes/hallway-lag/audio/voice/15_closing_silence.mp3",
+          "local_start_sec": 0.5,
+          "global_start_sec": 311.1,
+          "duration_sec": 9.9788,
+          "text": "When the municipal meter crew reaches your steps at nine, keep the lower deadbolt turned, and do not ask them how many lamps are still lit on your side."
+        }
+      ],
+      "sfx": [
+        {
+          "slug": "door_latch",
+          "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+          "global_start_sec": 316.0,
+          "local_start_sec": 5.4,
+          "gain_db": -14,
+          "duration_sec": 1.2,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "When the municipal meter crew reaches",
+            "your steps at nine,"
+          ],
+          "start_sec": 0.5,
+          "end_sec": 4.147,
+          "start_frame": 15,
+          "end_frame": 124,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "keep the lower deadbolt turned,",
+            "and do not ask them how many lamps are"
+          ],
+          "start_sec": 4.227,
+          "end_sec": 8.656,
+          "start_frame": 127,
+          "end_frame": 260,
+          "crimson": false
+        },
+        {
+          "lines": [
+            "still lit on your side."
+          ],
+          "start_sec": 8.736,
+          "end_sec": 10.629,
+          "start_frame": 262,
+          "end_frame": 319,
+          "crimson": true
+        }
+      ]
+    }
+  ]
+}

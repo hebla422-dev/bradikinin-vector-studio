@@ -1,0 +1,6 @@
+node_modules/
+episodes/*/output/
+episodes/*/audio/bed_dminor.wav
+episodes/*/audio/master_mix.wav
+.DS_Store
+*.log

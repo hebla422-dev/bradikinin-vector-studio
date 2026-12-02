@@ -1,0 +1,110 @@
+{
+  "lamp_hum": {
+    "freesound_id": 857683,
+    "name": "The sound of pulling a string to turn on a fluorescent light (192kHz 32-bit float RAW)",
+    "username": "Pino_naturesounds",
+    "duration": 28.404,
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "episodes/hallway-lag/audio/sfx/lamp_hum.mp3",
+    "bytes": 666960
+  },
+  "floor_creak": {
+    "freesound_id": 506664,
+    "name": "Wood Creak Single V9",
+    "username": "Rudmer_Rotteveel",
+    "duration": 1.144,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/floor_creak.mp3",
+    "bytes": 26039
+  },
+  "footsteps": {
+    "freesound_id": 724074,
+    "name": "Wood under stress",
+    "username": "Sadiquecat",
+    "duration": 5.108,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/footsteps.mp3",
+    "bytes": 95989
+  },
+  "door_latch": {
+    "freesound_id": 110538,
+    "name": "www.soundbyter.com_LockingDoor1.wav",
+    "username": "soundbyter.com",
+    "duration": 1.294,
+    "license": "http://creativecommons.org/licenses/sampling+/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/door_latch.mp3",
+    "bytes": 33554
+  },
+  "dark_ambience": {
+    "freesound_id": 876171,
+    "name": "Dark Voice Drone 06 - Loop",
+    "username": "kkenny101",
+    "duration": 27.283,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/dark_ambience.mp3",
+    "bytes": 570480
+  },
+  "room_tone": {
+    "freesound_id": 697579,
+    "name": "1800's Church Room Tone",
+    "username": "composingatnight",
+    "duration": 61.355,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/room_tone.mp3",
+    "bytes": 1419024
+  },
+  "wall_knocks": {
+    "freesound_id": 635282,
+    "name": "soft knocks on door",
+    "username": "DrFahrts",
+    "duration": 9.8,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/wall_knocks.mp3",
+    "bytes": 174834
+  },
+  "fabric_rustle": {
+    "freesound_id": 494789,
+    "name": "Jacket/Cloth Rustle 3",
+    "username": "brandondelehoy",
+    "duration": 0.928,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/fabric_rustle.mp3",
+    "bytes": 21144
+  },
+  "morning_air": {
+    "freesound_id": 481080,
+    "name": "Morning in Yarkon park - Tel Aviv Israel.wav",
+    "username": "khenshom",
+    "duration": 28.468,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/morning_air.mp3",
+    "bytes": 533424
+  },
+  "footsteps_walk": {
+    "freesound_id": 802595,
+    "name": "Creaking Floorboards 13 Long Slow",
+    "username": "qubodup",
+    "duration": 4.041,
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "episodes/hallway-lag/audio/sfx/footsteps_walk.mp3",
+    "bytes": 105456
+  },
+  "clock_tick": {
+    "freesound_id": 841882,
+    "name": "Clock Ticking",
+    "username": "Hamzidigital",
+    "duration": 8.19,
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "file": "episodes/hallway-lag/audio/sfx/clock_tick.mp3",
+    "bytes": 209887
+  },
+  "electrical_hum": {
+    "freesound_id": 623082,
+    "name": "YP Plague Drone Loop 12",
+    "username": "nlux",
+    "duration": 5.128,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "episodes/hallway-lag/audio/sfx/electrical_hum.mp3",
+    "bytes": 155954
+  }
+}
