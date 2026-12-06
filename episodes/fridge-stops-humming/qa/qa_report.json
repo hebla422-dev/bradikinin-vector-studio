@@ -1,0 +1,51 @@
+{
+  "gate_0_script_lint": {
+    "passed": true,
+    "error_count": 0,
+    "errors": [],
+    "metrics": {
+      "scene_count": 14,
+      "total_words": 701,
+      "reveal_3_scene_words": 106,
+      "avg_sentence_words": 10.31,
+      "max_sentence_words": 20,
+      "clues_count": 3
+    }
+  },
+  "gate_a_geometry_ik": {
+    "passed": true,
+    "error_count": 0,
+    "errors": [],
+    "checks": {
+      "watertight_continuous_polygon_stairs": true,
+      "grabpoint_contact_le_2px": true,
+      "ik_stretch_le_1_12": true
+    },
+    "metrics": {
+      "audited_tracks": 7,
+      "grab_point_locks_verified": 10,
+      "max_grab_error_px": 0,
+      "max_ik_stretch_ratio": 0.9824
+    }
+  },
+  "gate_b_spline_sweep": {
+    "passed": true,
+    "error_count": 0,
+    "errors": [],
+    "checks": {
+      "watertight_continuous_polygon_stairs": true,
+      "grabpoint_contact_le_2px": true,
+      "ik_stretch_le_1_12": true,
+      "post_anim_zero_spline_dip_or_teleport": true
+    },
+    "metrics": {
+      "audited_tracks": 7,
+      "grab_point_locks_verified": 10,
+      "max_grab_error_px": 0,
+      "max_ik_stretch_ratio": 0.9824,
+      "swept_frames": 1462,
+      "max_hip_step_0_1s_px": 19.41,
+      "max_hold_foot_slide_px": 0
+    }
+  }
+}

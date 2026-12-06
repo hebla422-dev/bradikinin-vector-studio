@@ -1,0 +1,1759 @@
+{
+  "episode_slug": "fridge-stops-humming",
+  "title": "If the Fridge Stops Humming After 2 AM",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "ending_type": "Hidden Purpose",
+  "mid_turn": "Live Rule Update + Simple Proof",
+  "anchor": "old_dog_at_stairs",
+  "rooms": [
+    "bedroom",
+    "stairwell",
+    "kitchen",
+    "basement_door",
+    "back_window"
+  ],
+  "closing_line": "It just needed a few quiet nights to learn your morning, before it stops waiting for the fridge.",
+  "hidden_logic": "Something already inside the basement tracks the living owner by fresh warmth and nightly routine during the quiet minutes after the refrigerator shuts off. Every survival rule works as a temporary decoy or heat-mask, not to drive it out, but to buy quiet nights while it finishes copying the owner's habits.",
+  "easter_egg": {
+    "scene_id": "Scene04_Rule2WarmMug",
+    "visual_prop": "basement_door_crack_fingers",
+    "window_sec": [
+      8.4,
+      10.2
+    ],
+    "description": "While the narrator explains pouring the decoy mug and never mentions the basement door, the dark basement door at the far left silently cracks open 12px and pale silhouetted fingers rest on the jamb for 1.6 seconds before slipping back inside."
+  },
+  "clues": [
+    {
+      "id": "clue_step_groan",
+      "planted_in": "Scene03_Rule1Stairs",
+      "paid_off_in": "Scene13_RevealB_TwoMugs",
+      "visual_prop": "middle_stair_tread_warm_print"
+    },
+    {
+      "id": "clue_warm_mug",
+      "planted_in": "Scene04_Rule2WarmMug",
+      "paid_off_in": "Scene13_RevealB_TwoMugs",
+      "visual_prop": "decoy_mug_and_second_steaming_mug"
+    },
+    {
+      "id": "clue_dog_stares_table",
+      "planted_in": "Scene05_Rule3OldDog",
+      "paid_off_in": "Scene12_RevealA_QuietMorning",
+      "visual_prop": "pulled_out_kitchen_chair"
+    }
+  ],
+  "voice_model": {
+    "provider": "fish_audio",
+    "model": "s3-pro-free",
+    "reference_id": "e422370a73e4439b8ccc10d58b78819b",
+    "voice_name": "Deep Voice",
+    "vocal_boost_gain": 1.5,
+    "speed_by_act": {
+      "act1": 0.95,
+      "act2": 0.95,
+      "act3": 0.94,
+      "act4": 0.92,
+      "act5": 0.92
+    }
+  },
+  "total_frames": 9064,
+  "total_duration_sec": 302.1333,
+  "dead_air_windows": [
+    {
+      "reason": "live_update_lamp_dip",
+      "scene_id": "Scene10_LiveUpdate",
+      "local_start_sec": 4.902,
+      "local_end_sec": 6.902,
+      "start_sec": 203.502,
+      "end_sec": 205.502
+    },
+    {
+      "reason": "final_reveal_silence",
+      "scene_id": "Scene14_RevealC_HiddenPurpose",
+      "local_start_sec": 14.3365,
+      "local_end_sec": 18.0333,
+      "start_sec": 298.4365,
+      "end_sec": 302.1333
+    }
+  ],
+  "lamp_dip_windows": [
+    {
+      "scene_id": "Scene06_Rule4DimLamp",
+      "local_start_sec": 15.252,
+      "local_end_sec": 16.752,
+      "min_opacity": 0.64
+    },
+    {
+      "scene_id": "Scene08_ColdPillow",
+      "local_start_sec": 11.35,
+      "local_end_sec": 12.95,
+      "min_opacity": 0.61
+    },
+    {
+      "scene_id": "Scene10_LiveUpdate",
+      "local_start_sec": 4.902,
+      "local_end_sec": 6.902,
+      "min_opacity": 0.56
+    }
+  ],
+  "scenes": [
+    {
+      "id": "Scene01_ColdOpen",
+      "act": 1,
+      "title": "Cold Open \u2014 The Fridge Clicks Off",
+      "tension": 0.35,
+      "tts_speed": 0.95,
+      "padding_before_sec": 0.25,
+      "padding_after_sec": 0.45,
+      "clips": [
+        {
+          "clip_id": "01",
+          "text": "When the fridge downstairs clicks off after two in the morning, do not move your feet right away. Count slowly to five in the dark. Most nights, a car passes on the wet street, or rain taps the gutter. If the whole house stays dead quiet on five, stay under the sheet."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "fridge_click_off",
+          "local_sec": 0.15,
+          "pan": 0.25,
+          "gain_db": -14.0,
+          "duration_sec": 1.6,
+          "query": "electrical switch click",
+          "file": "episodes/fridge-stops-humming/audio/sfx/fridge_click_off.mp3",
+          "freesound_id": 593971,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "mincedbeats",
+          "global_start_sec": 0.15
+        },
+        {
+          "id": "distant_rain_glass",
+          "local_sec": 4.2,
+          "pan": -0.35,
+          "gain_db": -18.0,
+          "duration_sec": 5.0,
+          "query": "rain window indoor",
+          "file": "episodes/fridge-stops-humming/audio/sfx/distant_rain_glass.mp3",
+          "freesound_id": 859869,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "ESKVY",
+          "global_start_sec": 4.2
+        }
+      ],
+      "start_frame": 0,
+      "duration_frames": 616,
+      "start_sec": 0.0,
+      "duration_sec": 20.5333,
+      "audio_clips": [
+        {
+          "clip_id": "01",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_01.mp3",
+          "text": "When the fridge downstairs clicks off after two in the morning, do not move your feet right away. Count slowly to five in the dark. Most nights, a car passes on the wet street, or rain taps the gutter. If the whole house stays dead quiet on five, stay under the sheet.",
+          "local_start_sec": 0.25,
+          "global_start_sec": 0.25,
+          "duration_sec": 19.8008,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "When the fridge downstairs clicks",
+            "off after two in the morning,"
+          ],
+          "start_sec": 0.25,
+          "end_sec": 3.81,
+          "crimson": false,
+          "start_frame": 8,
+          "end_frame": 114
+        },
+        {
+          "lines": [
+            "do not move your feet right away."
+          ],
+          "start_sec": 4.39,
+          "end_sec": 6.523,
+          "crimson": false,
+          "start_frame": 132,
+          "end_frame": 196
+        },
+        {
+          "lines": [
+            "Count slowly to five in the dark."
+          ],
+          "start_sec": 6.59,
+          "end_sec": 9.17,
+          "crimson": false,
+          "start_frame": 198,
+          "end_frame": 275
+        },
+        {
+          "lines": [
+            "Most nights, a car",
+            "passes on the wet street,"
+          ],
+          "start_sec": 9.87,
+          "end_sec": 12.723,
+          "crimson": false,
+          "start_frame": 296,
+          "end_frame": 382
+        },
+        {
+          "lines": [
+            "or rain taps the gutter."
+          ],
+          "start_sec": 12.79,
+          "end_sec": 14.69,
+          "crimson": false,
+          "start_frame": 384,
+          "end_frame": 441
+        },
+        {
+          "lines": [
+            "If the whole house stays",
+            "dead quiet on five,"
+          ],
+          "start_sec": 15.39,
+          "end_sec": 18.47,
+          "crimson": false,
+          "start_frame": 462,
+          "end_frame": 554
+        },
+        {
+          "lines": [
+            "stay under the sheet."
+          ],
+          "start_sec": 18.85,
+          "end_sec": 19.95,
+          "crimson": false,
+          "start_frame": 566,
+          "end_frame": 598
+        }
+      ]
+    },
+    {
+      "id": "Scene02_CountToFive",
+      "act": 1,
+      "title": "Before You Step Onto the Floor",
+      "tension": 0.4,
+      "tts_speed": 0.95,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.45,
+      "clips": [
+        {
+          "clip_id": "02",
+          "text": "I lived in an old two-story place for six years before I caught on. The quiet wasn't empty. When that motor stops, the house gets still enough for something downstairs to hear you move. If you must go down for water, follow these five rules."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bed_creak_situp",
+          "local_sec": 3.5,
+          "pan": -0.2,
+          "gain_db": -16.0,
+          "duration_sec": 1.8,
+          "query": "wood creak",
+          "file": "episodes/fridge-stops-humming/audio/sfx/bed_creak_situp.mp3",
+          "freesound_id": 795898,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Squirrel_404",
+          "global_start_sec": 24.033
+        },
+        {
+          "id": "house_settle_tick",
+          "local_sec": 11.2,
+          "pan": 0.3,
+          "gain_db": -17.0,
+          "duration_sec": 1.2,
+          "query": "wooden floor creak",
+          "file": "episodes/fridge-stops-humming/audio/sfx/house_settle_tick.mp3",
+          "freesound_id": 264306,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "olliehahn12",
+          "global_start_sec": 31.733
+        }
+      ],
+      "start_frame": 616,
+      "duration_frames": 562,
+      "start_sec": 20.5333,
+      "duration_sec": 18.7333,
+      "audio_clips": [
+        {
+          "clip_id": "02",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_02.mp3",
+          "text": "I lived in an old two-story place for six years before I caught on. The quiet wasn't empty. When that motor stops, the house gets still enough for something downstairs to hear you move. If you must go down for water, follow these five rules.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 20.7333,
+          "duration_sec": 18.0767,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "I lived in an old two-story place",
+            "for six years before I caught on."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 5.24,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 157
+        },
+        {
+          "lines": [
+            "The quiet wasn't empty."
+          ],
+          "start_sec": 5.62,
+          "end_sec": 6.94,
+          "crimson": false,
+          "start_frame": 169,
+          "end_frame": 208
+        },
+        {
+          "lines": [
+            "When that motor stops, the house gets",
+            "still enough for something downstairs"
+          ],
+          "start_sec": 7.76,
+          "end_sec": 12.033,
+          "crimson": false,
+          "start_frame": 233,
+          "end_frame": 361
+        },
+        {
+          "lines": [
+            "to hear you move."
+          ],
+          "start_sec": 12.1,
+          "end_sec": 13.38,
+          "crimson": false,
+          "start_frame": 363,
+          "end_frame": 401
+        },
+        {
+          "lines": [
+            "If you must go down for water,",
+            "follow these five rules."
+          ],
+          "start_sec": 14.08,
+          "end_sec": 17.98,
+          "crimson": false,
+          "start_frame": 422,
+          "end_frame": 539
+        }
+      ]
+    },
+    {
+      "id": "Scene03_Rule1Stairs",
+      "act": 2,
+      "title": "Rule 1 \u2014 Never Pause on the Middle Stair",
+      "tension": 0.45,
+      "tts_speed": 0.95,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.65,
+      "clips": [
+        {
+          "clip_id": "03",
+          "text": "Rule one. Slide out of bed and walk straight down the stairs at one steady pace. Never stop on the middle landing to listen. The sixth step down will groan under your heel, even in socks. Keep going. If you pause there, that same board will groan again ten seconds later. That second creak is not the wood settling."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "stair_creak_first",
+          "local_sec": 6.4,
+          "pan": -0.1,
+          "gain_db": -14.5,
+          "duration_sec": 1.4,
+          "query": "wooden stair creak",
+          "file": "episodes/fridge-stops-humming/audio/sfx/stair_creak_first.mp3",
+          "freesound_id": 590161,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Greg_Surr",
+          "global_start_sec": 45.667
+        },
+        {
+          "id": "stair_creak_echo",
+          "local_sec": 15.8,
+          "pan": 0.12,
+          "gain_db": -15.5,
+          "duration_sec": 1.6,
+          "query": "floorboard creak",
+          "file": "episodes/fridge-stops-humming/audio/sfx/stair_creak_echo.mp3",
+          "freesound_id": 506664,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Rudmer_Rotteveel",
+          "global_start_sec": 55.067
+        }
+      ],
+      "start_frame": 1178,
+      "duration_frames": 773,
+      "start_sec": 39.2667,
+      "duration_sec": 25.7667,
+      "audio_clips": [
+        {
+          "clip_id": "03",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_03.mp3",
+          "text": "Rule one. Slide out of bed and walk straight down the stairs at one steady pace. Never stop on the middle landing to listen. The sixth step down will groan under your heel, even in socks. Keep going. If you pause there, that same board will groan again ten seconds later. That second creak is not the wood settling.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 39.4667,
+          "duration_sec": 24.8947,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule one."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 1.853,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 56
+        },
+        {
+          "lines": [
+            "Slide out of bed and walk straight",
+            "down the stairs at one steady pace."
+          ],
+          "start_sec": 1.92,
+          "end_sec": 6.82,
+          "crimson": false,
+          "start_frame": 58,
+          "end_frame": 205
+        },
+        {
+          "lines": [
+            "Never stop on the middle",
+            "landing to listen."
+          ],
+          "start_sec": 7.42,
+          "end_sec": 9.48,
+          "crimson": false,
+          "start_frame": 223,
+          "end_frame": 284
+        },
+        {
+          "lines": [
+            "The sixth step down will",
+            "groan under your heel,"
+          ],
+          "start_sec": 10.12,
+          "end_sec": 13.32,
+          "crimson": false,
+          "start_frame": 304,
+          "end_frame": 400
+        },
+        {
+          "lines": [
+            "even in socks. Keep going."
+          ],
+          "start_sec": 13.68,
+          "end_sec": 15.84,
+          "crimson": false,
+          "start_frame": 410,
+          "end_frame": 475
+        },
+        {
+          "lines": [
+            "If you pause there, that same board",
+            "will groan again ten seconds later."
+          ],
+          "start_sec": 16.34,
+          "end_sec": 21.113,
+          "crimson": false,
+          "start_frame": 490,
+          "end_frame": 633
+        },
+        {
+          "lines": [
+            "That second creak is",
+            "not the wood settling."
+          ],
+          "start_sec": 21.18,
+          "end_sec": 24.74,
+          "crimson": false,
+          "start_frame": 635,
+          "end_frame": 742
+        }
+      ]
+    },
+    {
+      "id": "Scene04_Rule2WarmMug",
+      "act": 2,
+      "title": "Rule 2 \u2014 The Warm Mug on the Table",
+      "tension": 0.5,
+      "tts_speed": 0.95,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.55,
+      "clips": [
+        {
+          "clip_id": "04",
+          "text": "Rule two sounds backwards at first, so do it anyway. In the kitchen, do not open the fridge. Run the hot tap for four seconds and fill one clean mug halfway. Set it on the far corner of the table. Pull the chair halfway out facing the dark back window, then walk away without looking back."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "tap_water_pour",
+          "local_sec": 6.2,
+          "pan": -0.32,
+          "gain_db": -15.0,
+          "duration_sec": 3.4,
+          "query": "water faucet tap",
+          "file": "episodes/fridge-stops-humming/audio/sfx/tap_water_pour.mp3",
+          "freesound_id": 442539,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "BonnyOrbit",
+          "global_start_sec": 71.233
+        },
+        {
+          "id": "ceramic_mug_set",
+          "local_sec": 12.1,
+          "pan": 0.28,
+          "gain_db": -15.0,
+          "duration_sec": 0.9,
+          "query": "ceramic cup table",
+          "file": "episodes/fridge-stops-humming/audio/sfx/ceramic_mug_set.mp3",
+          "freesound_id": 382647,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "bbrocer",
+          "global_start_sec": 77.133
+        }
+      ],
+      "start_frame": 1951,
+      "duration_frames": 674,
+      "start_sec": 65.0333,
+      "duration_sec": 22.4667,
+      "audio_clips": [
+        {
+          "clip_id": "04",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_04.mp3",
+          "text": "Rule two sounds backwards at first, so do it anyway. In the kitchen, do not open the fridge. Run the hot tap for four seconds and fill one clean mug halfway. Set it on the far corner of the table. Pull the chair halfway out facing the dark back window, then walk away without looking back.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 65.2333,
+          "duration_sec": 21.7078,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule two sounds backwards",
+            "at first, so do it anyway."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 4.08,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 122
+        },
+        {
+          "lines": [
+            "In the kitchen, do not open the fridge."
+          ],
+          "start_sec": 4.64,
+          "end_sec": 7.34,
+          "crimson": false,
+          "start_frame": 139,
+          "end_frame": 220
+        },
+        {
+          "lines": [
+            "Run the hot tap for four seconds",
+            "and fill one clean mug halfway."
+          ],
+          "start_sec": 7.94,
+          "end_sec": 12.58,
+          "crimson": false,
+          "start_frame": 238,
+          "end_frame": 377
+        },
+        {
+          "lines": [
+            "Set it on the far corner of the table."
+          ],
+          "start_sec": 13.38,
+          "end_sec": 15.32,
+          "crimson": false,
+          "start_frame": 401,
+          "end_frame": 460
+        },
+        {
+          "lines": [
+            "Pull the chair halfway out",
+            "facing the dark back window,"
+          ],
+          "start_sec": 15.96,
+          "end_sec": 19.24,
+          "crimson": false,
+          "start_frame": 479,
+          "end_frame": 577
+        },
+        {
+          "lines": [
+            "then walk away without looking back."
+          ],
+          "start_sec": 19.7,
+          "end_sec": 21.72,
+          "crimson": false,
+          "start_frame": 591,
+          "end_frame": 652
+        }
+      ]
+    },
+    {
+      "id": "Scene05_Rule3OldDog",
+      "act": 2,
+      "title": "Rule 3 \u2014 Watch the Old Dog's Chin",
+      "tension": 0.55,
+      "tts_speed": 0.95,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.6,
+      "clips": [
+        {
+          "clip_id": "05",
+          "text": "Rule three. If your old dog sleeps near the bottom of the stairs, watch his chin, not the hall. A dog barks at a stranger on the porch. When something is already inside, he stays silent. He presses his chin flat against the oak planks and stares straight at that kitchen chair. Leave him there. He knows better than to stand."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "dog_soft_exhale",
+          "local_sec": 9.8,
+          "pan": -0.25,
+          "gain_db": -16.5,
+          "duration_sec": 2.0,
+          "query": "dog sigh breath",
+          "file": "episodes/fridge-stops-humming/audio/sfx/dog_soft_exhale.mp3",
+          "freesound_id": 642326,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "username": "iainmccurdy",
+          "global_start_sec": 97.3
+        },
+        {
+          "id": "distant_clock_tick",
+          "local_sec": 17.5,
+          "pan": 0.35,
+          "gain_db": -18.0,
+          "duration_sec": 3.0,
+          "query": "clock tick slow",
+          "file": "episodes/fridge-stops-humming/audio/sfx/distant_clock_tick.mp3",
+          "freesound_id": 810943,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Mohagged",
+          "global_start_sec": 105.0
+        }
+      ],
+      "start_frame": 2625,
+      "duration_frames": 731,
+      "start_sec": 87.5,
+      "duration_sec": 24.3667,
+      "audio_clips": [
+        {
+          "clip_id": "05",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_05.mp3",
+          "text": "Rule three. If your old dog sleeps near the bottom of the stairs, watch his chin, not the hall. A dog barks at a stranger on the porch. When something is already inside, he stays silent. He presses his chin flat against the oak planks and stares straight at that kitchen chair. Leave him there. He knows better than to stand.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 87.7,
+          "duration_sec": 23.5624,
+          "speed": 0.95
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule three."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 1.873,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 56
+        },
+        {
+          "lines": [
+            "If your old dog sleeps near",
+            "the bottom of the stairs,"
+          ],
+          "start_sec": 1.94,
+          "end_sec": 4.74,
+          "crimson": false,
+          "start_frame": 58,
+          "end_frame": 142
+        },
+        {
+          "lines": [
+            "watch his chin, not the hall."
+          ],
+          "start_sec": 5.3,
+          "end_sec": 7.4,
+          "crimson": false,
+          "start_frame": 159,
+          "end_frame": 222
+        },
+        {
+          "lines": [
+            "A dog barks at a stranger on the porch."
+          ],
+          "start_sec": 8.04,
+          "end_sec": 10.32,
+          "crimson": false,
+          "start_frame": 241,
+          "end_frame": 310
+        },
+        {
+          "lines": [
+            "When something is already",
+            "inside, he stays silent."
+          ],
+          "start_sec": 10.86,
+          "end_sec": 13.96,
+          "crimson": false,
+          "start_frame": 326,
+          "end_frame": 419
+        },
+        {
+          "lines": [
+            "He presses his chin flat against the",
+            "oak planks and stares straight at that"
+          ],
+          "start_sec": 14.58,
+          "end_sec": 19.233,
+          "crimson": false,
+          "start_frame": 437,
+          "end_frame": 577
+        },
+        {
+          "lines": [
+            "kitchen chair. Leave him there."
+          ],
+          "start_sec": 19.3,
+          "end_sec": 21.62,
+          "crimson": false,
+          "start_frame": 579,
+          "end_frame": 649
+        },
+        {
+          "lines": [
+            "He knows better than to stand."
+          ],
+          "start_sec": 21.9,
+          "end_sec": 23.52,
+          "crimson": false,
+          "start_frame": 657,
+          "end_frame": 706
+        }
+      ]
+    },
+    {
+      "id": "Scene06_Rule4DimLamp",
+      "act": 3,
+      "title": "Rule 4 \u2014 Keep One Lamp Low",
+      "tension": 0.65,
+      "tts_speed": 0.94,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.55,
+      "clips": [
+        {
+          "clip_id": "06",
+          "text": "Rule four. Back in your bedroom, never flip the bright ceiling switch. Use only the bedside lamp on its lowest click. A bright bulb throws a sharp shadow across the floor. Glance once beside your shoes before climbing in. If your shadow leans toward the closed door instead of away from the bulb, get under the covers right away."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "lamp_switch_click",
+          "local_sec": 4.4,
+          "pan": -0.3,
+          "gain_db": -14.0,
+          "duration_sec": 0.8,
+          "query": "light switch click",
+          "file": "episodes/fridge-stops-humming/audio/sfx/lamp_switch_click.mp3",
+          "freesound_id": 144269,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Zabuhailo",
+          "global_start_sec": 116.267
+        },
+        {
+          "id": "ceiling_fan_soft",
+          "local_sec": 10.5,
+          "pan": 0.0,
+          "gain_db": -19.0,
+          "duration_sec": 5.5,
+          "query": "electric fan quiet hum",
+          "file": "episodes/fridge-stops-humming/audio/sfx/ceiling_fan_soft.mp3",
+          "freesound_id": 877719,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "username": "zenosounds",
+          "global_start_sec": 122.367
+        }
+      ],
+      "start_frame": 3356,
+      "duration_frames": 738,
+      "start_sec": 111.8667,
+      "duration_sec": 24.6,
+      "audio_clips": [
+        {
+          "clip_id": "06",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_06.mp3",
+          "text": "Rule four. Back in your bedroom, never flip the bright ceiling switch. Use only the bedside lamp on its lowest click. A bright bulb throws a sharp shadow across the floor. Glance once beside your shoes before climbing in. If your shadow leans toward the closed door instead of away from the bulb, get under the covers right away.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 112.0667,
+          "duration_sec": 23.8498,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule four."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 1.913,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 57
+        },
+        {
+          "lines": [
+            "Back in your bedroom, never",
+            "flip the bright ceiling switch."
+          ],
+          "start_sec": 1.98,
+          "end_sec": 5.7,
+          "crimson": false,
+          "start_frame": 59,
+          "end_frame": 171
+        },
+        {
+          "lines": [
+            "Use only the bedside",
+            "lamp on its lowest click."
+          ],
+          "start_sec": 6.26,
+          "end_sec": 9.14,
+          "crimson": false,
+          "start_frame": 188,
+          "end_frame": 274
+        },
+        {
+          "lines": [
+            "A bright bulb throws a sharp",
+            "shadow across the floor."
+          ],
+          "start_sec": 9.96,
+          "end_sec": 13.16,
+          "crimson": false,
+          "start_frame": 299,
+          "end_frame": 395
+        },
+        {
+          "lines": [
+            "Glance once beside your",
+            "shoes before climbing in."
+          ],
+          "start_sec": 13.7,
+          "end_sec": 16.86,
+          "crimson": false,
+          "start_frame": 411,
+          "end_frame": 506
+        },
+        {
+          "lines": [
+            "If your shadow leans toward the closed",
+            "door instead of away from the bulb,"
+          ],
+          "start_sec": 17.22,
+          "end_sec": 21.46,
+          "crimson": false,
+          "start_frame": 517,
+          "end_frame": 644
+        },
+        {
+          "lines": [
+            "get under the covers right away."
+          ],
+          "start_sec": 21.9,
+          "end_sec": 23.76,
+          "crimson": false,
+          "start_frame": 657,
+          "end_frame": 713
+        }
+      ]
+    },
+    {
+      "id": "Scene07_Rule5WarmKnob",
+      "act": 3,
+      "title": "Rule 5 \u2014 Check the Brass Doorknob",
+      "tension": 0.78,
+      "tts_speed": 0.94,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.5,
+      "clips": [
+        {
+          "clip_id": "07",
+          "text": "Rule five. Turn the bedroom deadbolt quietly, then touch the brass doorknob for one second. At three in the morning, metal in an old house should feel ice cold. If that handle feels warm at all, pull your hand back and step away from the door. Do not look under the crack."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "deadbolt_lock_turn",
+          "local_sec": 1.8,
+          "pan": 0.38,
+          "gain_db": -14.0,
+          "duration_sec": 1.1,
+          "query": "door lock click",
+          "file": "episodes/fridge-stops-humming/audio/sfx/deadbolt_lock_turn.mp3",
+          "freesound_id": 774491,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Tetrisrocker",
+          "global_start_sec": 138.267
+        },
+        {
+          "id": "brass_knob_rattle_soft",
+          "local_sec": 10.6,
+          "pan": 0.4,
+          "gain_db": -15.0,
+          "duration_sec": 1.2,
+          "query": "door handle metal",
+          "file": "episodes/fridge-stops-humming/audio/sfx/brass_knob_rattle_soft.mp3",
+          "freesound_id": 768656,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Nox_Sound",
+          "global_start_sec": 147.067
+        }
+      ],
+      "start_frame": 4094,
+      "duration_frames": 666,
+      "start_sec": 136.4667,
+      "duration_sec": 22.2,
+      "audio_clips": [
+        {
+          "clip_id": "07",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_07.mp3",
+          "text": "Rule five. Turn the bedroom deadbolt quietly, then touch the brass doorknob for one second. At three in the morning, metal in an old house should feel ice cold. If that handle feels warm at all, pull your hand back and step away from the door. Do not look under the crack.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 136.6667,
+          "duration_sec": 21.4988,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Rule five."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 2.073,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 62
+        },
+        {
+          "lines": [
+            "Turn the bedroom deadbolt quietly,",
+            "then touch the brass doorknob for one"
+          ],
+          "start_sec": 2.14,
+          "end_sec": 7.153,
+          "crimson": false,
+          "start_frame": 64,
+          "end_frame": 215
+        },
+        {
+          "lines": [
+            "second. At three in the morning, metal",
+            "in an old house should feel ice cold."
+          ],
+          "start_sec": 7.22,
+          "end_sec": 13.18,
+          "crimson": false,
+          "start_frame": 217,
+          "end_frame": 395
+        },
+        {
+          "lines": [
+            "If that handle feels warm at all, pull",
+            "your hand back and step away from the"
+          ],
+          "start_sec": 13.78,
+          "end_sec": 18.813,
+          "crimson": false,
+          "start_frame": 413,
+          "end_frame": 564
+        },
+        {
+          "lines": [
+            "door. Do not look under the crack."
+          ],
+          "start_sec": 18.88,
+          "end_sec": 21.42,
+          "crimson": false,
+          "start_frame": 566,
+          "end_frame": 643
+        }
+      ]
+    },
+    {
+      "id": "Scene08_ColdPillow",
+      "act": 3,
+      "title": "Flip the Pillow and Wait for the Chair",
+      "tension": 0.82,
+      "tts_speed": 0.94,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.75,
+      "clips": [
+        {
+          "clip_id": "08",
+          "text": "Flip your pillow to the cool side, pull the blanket over your ears, and lie flat. Keep your breathing quiet through your nose. Wait until you hear the kitchen chair scrape once on the oak floor downstairs. Once it scrapes, whatever followed your trail up the steps has gone back down."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bedsheet_rustle",
+          "local_sec": 2.1,
+          "pan": -0.25,
+          "gain_db": -16.5,
+          "duration_sec": 2.0,
+          "query": "cloth fabric rustle",
+          "file": "episodes/fridge-stops-humming/audio/sfx/bedsheet_rustle.mp3",
+          "freesound_id": 770050,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Vrymaa",
+          "global_start_sec": 160.767
+        },
+        {
+          "id": "chair_scrape_wood",
+          "local_sec": 11.4,
+          "pan": 0.2,
+          "gain_db": -13.5,
+          "duration_sec": 1.6,
+          "query": "chair drag wooden floor",
+          "micro_physics": true,
+          "file": "episodes/fridge-stops-humming/audio/sfx/chair_scrape_wood.mp3",
+          "freesound_id": 232238,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "lezaarth",
+          "global_start_sec": 170.067
+        }
+      ],
+      "start_frame": 4760,
+      "duration_frames": 639,
+      "start_sec": 158.6667,
+      "duration_sec": 21.3,
+      "audio_clips": [
+        {
+          "clip_id": "08",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_08.mp3",
+          "text": "Flip your pillow to the cool side, pull the blanket over your ears, and lie flat. Keep your breathing quiet through your nose. Wait until you hear the kitchen chair scrape once on the oak floor downstairs. Once it scrapes, whatever followed your trail up the steps has gone back down.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 158.8667,
+          "duration_sec": 20.3494,
+          "speed": 0.94
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Flip your pillow to the cool side,",
+            "pull the blanket over your ears,"
+          ],
+          "start_sec": 0.2,
+          "end_sec": 4.633,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 139
+        },
+        {
+          "lines": [
+            "and lie flat."
+          ],
+          "start_sec": 4.7,
+          "end_sec": 6.02,
+          "crimson": false,
+          "start_frame": 141,
+          "end_frame": 181
+        },
+        {
+          "lines": [
+            "Keep your breathing",
+            "quiet through your nose."
+          ],
+          "start_sec": 6.76,
+          "end_sec": 9.12,
+          "crimson": false,
+          "start_frame": 203,
+          "end_frame": 274
+        },
+        {
+          "lines": [
+            "Wait until you hear the kitchen",
+            "chair scrape once on the oak floor"
+          ],
+          "start_sec": 9.92,
+          "end_sec": 13.673,
+          "crimson": false,
+          "start_frame": 298,
+          "end_frame": 410
+        },
+        {
+          "lines": [
+            "downstairs. Once it scrapes, whatever",
+            "followed your trail up the steps has"
+          ],
+          "start_sec": 13.74,
+          "end_sec": 19.253,
+          "crimson": false,
+          "start_frame": 412,
+          "end_frame": 578
+        },
+        {
+          "lines": [
+            "gone back down."
+          ],
+          "start_sec": 19.32,
+          "end_sec": 20.42,
+          "crimson": false,
+          "start_frame": 580,
+          "end_frame": 613
+        }
+      ]
+    },
+    {
+      "id": "Scene09_SimpleProof",
+      "act": 4,
+      "title": "The Simple Proof at Sunrise",
+      "tension": 0.85,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.55,
+      "clips": [
+        {
+          "clip_id": "09",
+          "text": "People always blame an old house settling in the cold. You can prove it yourself by morning. Remember how you left that kitchen chair facing the dark backyard window. Go downstairs at sunrise. It will be turned around, facing straight toward the stairs."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "wood_knock_wall",
+          "local_sec": 9.2,
+          "pan": -0.35,
+          "gain_db": -14.5,
+          "duration_sec": 1.0,
+          "query": "wood knock single",
+          "micro_physics": true,
+          "file": "episodes/fridge-stops-humming/audio/sfx/wood_knock_wall.mp3",
+          "freesound_id": 144943,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "deleted_user_2104797",
+          "global_start_sec": 189.167
+        }
+      ],
+      "start_frame": 5399,
+      "duration_frames": 559,
+      "start_sec": 179.9667,
+      "duration_sec": 18.6333,
+      "audio_clips": [
+        {
+          "clip_id": "09",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_09.mp3",
+          "text": "People always blame an old house settling in the cold. You can prove it yourself by morning. Remember how you left that kitchen chair facing the dark backyard window. Go downstairs at sunrise. It will be turned around, facing straight toward the stairs.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 180.1667,
+          "duration_sec": 17.8678,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "People always blame an old",
+            "house settling in the cold."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 3.76,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 113
+        },
+        {
+          "lines": [
+            "You can prove it yourself by morning."
+          ],
+          "start_sec": 4.36,
+          "end_sec": 6.28,
+          "crimson": false,
+          "start_frame": 131,
+          "end_frame": 188
+        },
+        {
+          "lines": [
+            "Remember how you left that kitchen",
+            "chair facing the dark backyard window."
+          ],
+          "start_sec": 6.94,
+          "end_sec": 11.28,
+          "crimson": false,
+          "start_frame": 208,
+          "end_frame": 338
+        },
+        {
+          "lines": [
+            "Go downstairs at sunrise."
+          ],
+          "start_sec": 11.92,
+          "end_sec": 13.52,
+          "crimson": false,
+          "start_frame": 358,
+          "end_frame": 406
+        },
+        {
+          "lines": [
+            "It will be turned around, facing",
+            "straight toward the stairs."
+          ],
+          "start_sec": 14.2,
+          "end_sec": 17.74,
+          "crimson": false,
+          "start_frame": 426,
+          "end_frame": 532
+        }
+      ]
+    },
+    {
+      "id": "Scene10_LiveUpdate",
+      "act": 4,
+      "title": "Live Rule Update \u2014 The Lip Print",
+      "tension": 0.95,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.2,
+      "padding_after_sec": 0.7,
+      "dead_air_gap_sec": 2.0,
+      "clips": [
+        {
+          "clip_id": "10a",
+          "text": "Wait. Let me add one detail I only learned last Tuesday."
+        },
+        {
+          "clip_id": "10b",
+          "text": "Never use a mug you already drank from earlier that night. Grab a clean one from the top shelf. If your lip print is on the rim, it does not stay at the table. I forgot once, and the knob stayed warm until four.",
+          "crimson": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bulb_buzz_click",
+          "local_sec": 4.352,
+          "pan": 0.0,
+          "gain_db": -14.0,
+          "duration_sec": 0.7,
+          "query": "electric switch relay click",
+          "file": "episodes/fridge-stops-humming/audio/sfx/bulb_buzz_click.mp3",
+          "freesound_id": 740252,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "JoontheFloof",
+          "global_start_sec": 202.952
+        },
+        {
+          "id": "basement_latch_soft",
+          "local_sec": 9.702,
+          "pan": -0.38,
+          "gain_db": -15.0,
+          "duration_sec": 1.1,
+          "query": "door latch click",
+          "file": "episodes/fridge-stops-humming/audio/sfx/basement_latch_soft.mp3",
+          "freesound_id": 330828,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "MarcusGraham325",
+          "global_start_sec": 208.302
+        }
+      ],
+      "camera_freeze_window": [
+        4.902,
+        6.902
+      ],
+      "start_frame": 5958,
+      "duration_frames": 694,
+      "start_sec": 198.6,
+      "duration_sec": 23.1333,
+      "audio_clips": [
+        {
+          "clip_id": "10a",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_10a.mp3",
+          "text": "Wait. Let me add one detail I only learned last Tuesday.",
+          "local_start_sec": 0.2,
+          "global_start_sec": 198.8,
+          "duration_sec": 4.702,
+          "speed": 0.92
+        },
+        {
+          "clip_id": "10b",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_10b.mp3",
+          "text": "Never use a mug you already drank from earlier that night. Grab a clean one from the top shelf. If your lip print is on the rim, it does not stay at the table. I forgot once, and the knob stayed warm until four.",
+          "local_start_sec": 6.902,
+          "global_start_sec": 205.502,
+          "duration_sec": 15.5167,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Wait. Let me add one detail",
+            "I only learned last Tuesday."
+          ],
+          "start_sec": 0.2,
+          "end_sec": 4.54,
+          "crimson": false,
+          "start_frame": 6,
+          "end_frame": 136
+        },
+        {
+          "lines": [
+            "Never use a mug you already",
+            "drank from earlier that night."
+          ],
+          "start_sec": 6.902,
+          "end_sec": 10.842,
+          "crimson": true,
+          "start_frame": 207,
+          "end_frame": 325
+        },
+        {
+          "lines": [
+            "Grab a clean one from the top shelf."
+          ],
+          "start_sec": 11.402,
+          "end_sec": 13.262,
+          "crimson": true,
+          "start_frame": 342,
+          "end_frame": 398
+        },
+        {
+          "lines": [
+            "If your lip print is on the rim,",
+            "it does not stay at the table."
+          ],
+          "start_sec": 13.862,
+          "end_sec": 17.782,
+          "crimson": true,
+          "start_frame": 416,
+          "end_frame": 533
+        },
+        {
+          "lines": [
+            "I forgot once, and the knob",
+            "stayed warm until four."
+          ],
+          "start_sec": 18.502,
+          "end_sec": 22.419,
+          "crimson": true,
+          "start_frame": 555,
+          "end_frame": 673
+        }
+      ]
+    },
+    {
+      "id": "Scene11_FalseRelief",
+      "act": 4,
+      "title": "4:40 AM \u2014 The Fridge Returns",
+      "tension": 0.2,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.4,
+      "padding_after_sec": 2.8,
+      "clips": [
+        {
+          "clip_id": "11",
+          "text": "Around four forty, the fridge downstairs finally kicks back on with a low hum. Rain softens to slow drips outside the glass. Pale blue light touches the wet curb as a bread truck passes down the block. Downstairs, your old dog lets out a long breath, lifts his chin, and curls up. For ten quiet minutes, the house feels yours again."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "fridge_hum_return",
+          "local_sec": 0.6,
+          "pan": 0.22,
+          "gain_db": -16.5,
+          "duration_sec": 4.2,
+          "query": "refrigerator hum",
+          "file": "episodes/fridge-stops-humming/audio/sfx/fridge_hum_return.mp3",
+          "freesound_id": 200979,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "NHumphrey",
+          "global_start_sec": 222.333
+        },
+        {
+          "id": "distant_morning_rain_drip",
+          "local_sec": 8.5,
+          "pan": -0.32,
+          "gain_db": -18.0,
+          "duration_sec": 4.0,
+          "query": "water drip slow",
+          "file": "episodes/fridge-stops-humming/audio/sfx/distant_morning_rain_drip.mp3",
+          "freesound_id": 500314,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "martin-bn",
+          "global_start_sec": 230.233
+        }
+      ],
+      "start_frame": 6652,
+      "duration_frames": 904,
+      "start_sec": 221.7333,
+      "duration_sec": 30.1333,
+      "audio_clips": [
+        {
+          "clip_id": "11",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_11.mp3",
+          "text": "Around four forty, the fridge downstairs finally kicks back on with a low hum. Rain softens to slow drips outside the glass. Pale blue light touches the wet curb as a bread truck passes down the block. Downstairs, your old dog lets out a long breath, lifts his chin, and curls up. For ten quiet minutes, the house feels yours again.",
+          "local_start_sec": 0.4,
+          "global_start_sec": 222.1333,
+          "duration_sec": 26.9061,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Around four forty, the fridge downstairs",
+            "finally kicks back on with a low"
+          ],
+          "start_sec": 0.4,
+          "end_sec": 5.553,
+          "crimson": false,
+          "start_frame": 12,
+          "end_frame": 167
+        },
+        {
+          "lines": [
+            "hum. Rain softens to slow",
+            "drips outside the glass."
+          ],
+          "start_sec": 5.62,
+          "end_sec": 10.1,
+          "crimson": false,
+          "start_frame": 169,
+          "end_frame": 303
+        },
+        {
+          "lines": [
+            "Pale blue light touches the wet curb",
+            "as a bread truck passes down the block."
+          ],
+          "start_sec": 11.14,
+          "end_sec": 15.82,
+          "crimson": false,
+          "start_frame": 334,
+          "end_frame": 475
+        },
+        {
+          "lines": [
+            "Downstairs, your old dog",
+            "lets out a long breath,"
+          ],
+          "start_sec": 16.64,
+          "end_sec": 20.04,
+          "crimson": false,
+          "start_frame": 499,
+          "end_frame": 601
+        },
+        {
+          "lines": [
+            "lifts his chin, and curls up."
+          ],
+          "start_sec": 20.68,
+          "end_sec": 22.9,
+          "crimson": false,
+          "start_frame": 620,
+          "end_frame": 687
+        },
+        {
+          "lines": [
+            "For ten quiet minutes, the",
+            "house feels yours again."
+          ],
+          "start_sec": 23.38,
+          "end_sec": 27.02,
+          "crimson": false,
+          "start_frame": 701,
+          "end_frame": 811
+        }
+      ]
+    },
+    {
+      "id": "Scene12_RevealA_QuietMorning",
+      "act": 5,
+      "title": "Reveal A \u2014 The Morning Kitchen",
+      "tension": 0.35,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.45,
+      "padding_after_sec": 1.35,
+      "clips": [
+        {
+          "clip_id": "12",
+          "text": "You walk down in your socks to make coffee. The chair sits neatly under the table, and your old dog is calm by the door. You relax, thinking the warm mug held it downstairs."
+        }
+      ],
+      "sfx": [
+        {
+          "id": "soft_footsteps_oak",
+          "local_sec": 0.9,
+          "pan": -0.15,
+          "gain_db": -16.5,
+          "duration_sec": 2.2,
+          "query": "footsteps wood floor",
+          "file": "episodes/fridge-stops-humming/audio/sfx/soft_footsteps_oak.mp3",
+          "freesound_id": 798870,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "Stefan021",
+          "global_start_sec": 252.767
+        }
+      ],
+      "start_frame": 7556,
+      "duration_frames": 451,
+      "start_sec": 251.8667,
+      "duration_sec": 15.0333,
+      "audio_clips": [
+        {
+          "clip_id": "12",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_12.mp3",
+          "text": "You walk down in your socks to make coffee. The chair sits neatly under the table, and your old dog is calm by the door. You relax, thinking the warm mug held it downstairs.",
+          "local_start_sec": 0.45,
+          "global_start_sec": 252.3167,
+          "duration_sec": 13.2179,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "You walk down in your",
+            "socks to make coffee."
+          ],
+          "start_sec": 0.45,
+          "end_sec": 3.01,
+          "crimson": false,
+          "start_frame": 14,
+          "end_frame": 90
+        },
+        {
+          "lines": [
+            "The chair sits neatly under the table,",
+            "and your old dog is calm by the door."
+          ],
+          "start_sec": 3.83,
+          "end_sec": 8.83,
+          "crimson": false,
+          "start_frame": 115,
+          "end_frame": 265
+        },
+        {
+          "lines": [
+            "You relax, thinking the",
+            "warm mug held it downstairs."
+          ],
+          "start_sec": 9.63,
+          "end_sec": 13.15,
+          "crimson": false,
+          "start_frame": 289,
+          "end_frame": 394
+        }
+      ]
+    },
+    {
+      "id": "Scene13_RevealB_TwoMugs",
+      "act": 5,
+      "title": "Reveal B \u2014 Two Mugs on the Table",
+      "tension": 0.75,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.55,
+      "padding_after_sec": 2.2,
+      "clips": [
+        {
+          "clip_id": "13",
+          "text": "Then you look closer at the oak table. There isn't one mug anymore. There are two. Your clean mug from the top shelf, stone cold, and a second chipped mug at your seat, still steaming.",
+          "crimson": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "sub_thump_realization",
+          "local_sec": 4.8,
+          "pan": 0.0,
+          "gain_db": -15.0,
+          "duration_sec": 2.4,
+          "query": "deep low thud",
+          "file": "episodes/fridge-stops-humming/audio/sfx/sub_thump_realization.mp3",
+          "freesound_id": 649638,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "el_boss",
+          "global_start_sec": 271.7
+        }
+      ],
+      "start_frame": 8007,
+      "duration_frames": 516,
+      "start_sec": 266.9,
+      "duration_sec": 17.2,
+      "audio_clips": [
+        {
+          "clip_id": "13",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_13.mp3",
+          "text": "Then you look closer at the oak table. There isn't one mug anymore. There are two. Your clean mug from the top shelf, stone cold, and a second chipped mug at your seat, still steaming.",
+          "local_start_sec": 0.55,
+          "global_start_sec": 267.45,
+          "duration_sec": 14.4457,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Then you look closer at the oak table."
+          ],
+          "start_sec": 0.55,
+          "end_sec": 2.95,
+          "crimson": true,
+          "start_frame": 16,
+          "end_frame": 88
+        },
+        {
+          "lines": [
+            "There isn't one mug anymore."
+          ],
+          "start_sec": 3.67,
+          "end_sec": 5.23,
+          "crimson": true,
+          "start_frame": 110,
+          "end_frame": 157
+        },
+        {
+          "lines": [
+            "There are two. Your clean",
+            "mug from the top shelf,"
+          ],
+          "start_sec": 5.81,
+          "end_sec": 9.19,
+          "crimson": true,
+          "start_frame": 174,
+          "end_frame": 276
+        },
+        {
+          "lines": [
+            "stone cold, and a second",
+            "chipped mug at your seat,"
+          ],
+          "start_sec": 9.63,
+          "end_sec": 13.47,
+          "crimson": true,
+          "start_frame": 289,
+          "end_frame": 404
+        },
+        {
+          "lines": [
+            "still steaming."
+          ],
+          "start_sec": 14.19,
+          "end_sec": 15.176,
+          "crimson": true,
+          "start_frame": 426,
+          "end_frame": 455
+        }
+      ]
+    },
+    {
+      "id": "Scene14_RevealC_HiddenPurpose",
+      "act": 5,
+      "title": "Reveal C \u2014 Why the Rules Worked",
+      "tension": 1.0,
+      "tts_speed": 0.92,
+      "padding_before_sec": 0.45,
+      "padding_after_sec": 3.8,
+      "final_dead_air_sec": 3.8,
+      "clips": [
+        {
+          "clip_id": "14",
+          "text": "Those rules never kept it out. They kept you upstairs while it studied your warmth and practiced your seat. It just needed a few quiet nights to learn your morning, before it stops waiting for the fridge.",
+          "crimson": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "final_chair_shift",
+          "local_sec": 9.5,
+          "pan": 0.25,
+          "gain_db": -14.5,
+          "duration_sec": 1.0,
+          "query": "wooden chair creak",
+          "micro_physics": true,
+          "file": "episodes/fridge-stops-humming/audio/sfx/final_chair_shift.mp3",
+          "freesound_id": 832998,
+          "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "username": "bangcorrupt",
+          "global_start_sec": 293.6
+        }
+      ],
+      "start_frame": 8523,
+      "duration_frames": 541,
+      "start_sec": 284.1,
+      "duration_sec": 18.0333,
+      "audio_clips": [
+        {
+          "clip_id": "14",
+          "file": "episodes/fridge-stops-humming/audio/voice/vo_14.mp3",
+          "text": "Those rules never kept it out. They kept you upstairs while it studied your warmth and practiced your seat. It just needed a few quiet nights to learn your morning, before it stops waiting for the fridge.",
+          "local_start_sec": 0.45,
+          "global_start_sec": 284.55,
+          "duration_sec": 13.7665,
+          "speed": 0.92
+        }
+      ],
+      "captions": [
+        {
+          "lines": [
+            "Those rules never kept it out."
+          ],
+          "start_sec": 0.45,
+          "end_sec": 2.83,
+          "crimson": true,
+          "start_frame": 14,
+          "end_frame": 85
+        },
+        {
+          "lines": [
+            "They kept you upstairs while it studied",
+            "your warmth and practiced your seat."
+          ],
+          "start_sec": 3.13,
+          "end_sec": 7.63,
+          "crimson": true,
+          "start_frame": 94,
+          "end_frame": 229
+        },
+        {
+          "lines": [
+            "It just needed a few quiet",
+            "nights to learn your morning,"
+          ],
+          "start_sec": 8.23,
+          "end_sec": 11.423,
+          "crimson": true,
+          "start_frame": 247,
+          "end_frame": 343
+        },
+        {
+          "lines": [
+            "before it stops waiting for the fridge."
+          ],
+          "start_sec": 11.49,
+          "end_sec": 13.95,
+          "crimson": true,
+          "start_frame": 345,
+          "end_frame": 418
+        }
+      ]
+    }
+  ],
+  "bgm": {
+    "dark_ambient_bgm": "episodes/fridge-stops-humming/audio/bgm/dark_ambient_bgm.mp3",
+    "night_room_air": "episodes/fridge-stops-humming/audio/bgm/night_room_air.mp3"
+  }
+}

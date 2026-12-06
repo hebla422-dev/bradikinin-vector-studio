@@ -1,0 +1,16 @@
+{
+  "studio": "bradikinin-vector-studio",
+  "version": "7.0",
+  "episodes": [
+    {
+      "episode_slug": "hallway-lag",
+      "title": "The Hallway Lag",
+      "date": "2026-12-02",
+      "ending_type": "Scale Reveal",
+      "mid_turn": "Quiet Narrator Slip",
+      "anchor": "child_at_drywall",
+      "rooms": ["hallway", "bedroom", "front_window"],
+      "closing_line": "Wait for the nine o'clock meter crew."
+    }
+  ]
+}

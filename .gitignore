@@ -1,6 +1,11 @@
 node_modules/
-episodes/*/output/
-episodes/*/audio/bed_dminor.wav
-episodes/*/audio/master_mix.wav
+__pycache__/
+*.pyc
+*.wav
+episodes/*/audio/mix_filtergraph.txt
+episodes/*/output/video_raw.mp4
+episodes/*/output/shard_*.mp4
+episodes/*/output/final_video.mp4
+episodes/*/output/teaser_short_9x16.mp4
+episodes/*/qa/_stills/
 .DS_Store
-*.log

@@ -1,12 +1,13 @@
 {
   "name": "bradikinin-vector-studio",
-  "version": "1.1.0",
-  "description": "Procedural 2D SVG + Remotion deadpan survival horror briefing studio (OpenMontage-aligned, Flat Minimalist with Heavy Lighting)",
+  "version": "7.0.0",
+  "description": "Master Edition v7 procedural 2D SVG + Remotion nighttime survival horror briefing studio (OpenMontage-aligned, 4-way sharded CI)",
   "scripts": {
     "studio": "npx remotion studio src/index.ts",
     "typecheck": "npx tsc --noEmit",
-    "render": "npx remotion render src/index.ts EpisodeComposition episodes/hallway-lag/output/video_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
-    "render:preview-v6": "npx remotion render src/index.ts PreviewV6 episodes/preview-v6/v6_visual_preview_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+    "audit:gate-a": "npx tsx episodes/fridge-stops-humming/src/qa/geometryAudit.ts",
+    "audit:gate-b": "npx tsx episodes/fridge-stops-humming/src/qa/geometryAudit.ts --post-anim",
+    "render": "npx remotion render src/index.ts EpisodeComposition episodes/fridge-stops-humming/output/video_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.484",
@@ -16,7 +17,9 @@
     "remotion": "^4.0.484"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^18.2.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.4.5"
   }
 }

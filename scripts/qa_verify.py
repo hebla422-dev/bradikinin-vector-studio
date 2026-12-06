@@ -1,167 +1,205 @@
 #!/usr/bin/env python3
 """
-Muxes rendered Remotion video_raw.mp4 with mastered audio master_mix.wav into final_video.mp4
-and runs mandatory QA checks:
-- 1920x1080, 30 fps, h264 (yuv420p), aac 48000 Hz stereo
-- max_volume <= -1.0 dB (zero clipping)
-- Audio and video durations match cleanly within 4:30-5:30 target
-- Narrator-slip dead-air window verified silent (< -60 dB) matching lamp dip
-- Zero Math.random() calls in any TypeScript/TSX source file
+Gate C Mandatory Final QA & Muxing:
+- Muxes video_raw.mp4 + master_mix.wav -> output/final_video.mp4
+- Verifies Gates 0, A, and B logged 0 errors in qa/qa_report.json
+- Video: 1920x1080, 30.0 fps, h264, yuv420p, runtime 270s-330s
+- Audio: aac, 48000 Hz, stereo, A/V diff <= 0.20s, max_volume <= -1.0 dB, integrated loudness -14.0 +/- 0.8 LUFS
+- True Dead-Air Silence: EVERY window in dead_air_windows measures mean_volume <= -60.0 dB
+- Visual Sanity Guard: 1 mid-scene frame per scene from final_video.mp4 asserts 0.015 <= mean_luma <= 0.45
+- Code-Only Determinism Scan: zero Math.random() in executable .ts/.tsx code (comments stripped)
+- Zero Leaked Secrets Scan: confirms zero API keys in tracked repo files
 """
-import json
-import os
-import re
-import subprocess
-import sys
+import argparse, json, os, re, subprocess, sys
+import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EP_DIR = os.path.join(ROOT, "episodes", "hallway-lag")
-SCRIPT_PATH = os.path.join(EP_DIR, "script.json")
-VIDEO_RAW = os.path.join(EP_DIR, "output", "video_raw.mp4")
-MASTER_WAV = os.path.join(EP_DIR, "audio", "master_mix.wav")
-FINAL_MP4 = os.path.join(EP_DIR, "output", "final_video.mp4")
-QA_REPORT = os.path.join(EP_DIR, "output", "qa_report.json")
 
 
-def run_capture(cmd):
+def run_cap(cmd):
     p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
     return p.stdout, p.stderr
 
 
-def parse_volumedetect(stderr_text):
-    max_m = re.search(r"max_volume:\s*([-\d\.]+)\s*dB", stderr_text)
-    mean_m = re.search(r"mean_volume:\s*([-\d\.]+)\s*dB", stderr_text)
-    return (
-        float(max_m.group(1)) if max_m else None,
-        float(mean_m.group(1)) if mean_m else None,
-    )
+def parse_vol(stderr_txt):
+    mx = re.search(r"max_volume:\s*([-\d\.]+)\s*dB", stderr_txt)
+    mn = re.search(r"mean_volume:\s*([-\d\.]+)\s*dB", stderr_txt)
+    return (float(mx.group(1)) if mx else None, float(mn.group(1)) if mn else None)
+
+
+def strip_ts_comments(code: str) -> str:
+    code = re.sub(r"/\*[\s\S]*?\*/", "", code)
+    code = re.sub(r"//.*", "", code)
+    return code
 
 
 def main():
-    script = json.load(open(SCRIPT_PATH))
-    os.makedirs(os.path.dirname(FINAL_MP4), exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", default="fridge-stops-humming")
+    args = ap.parse_args()
 
-    # 1. Mux rendered video (-c:v copy) with mastered 48kHz stereo AAC 192k
-    print("Muxing final_video.mp4...")
+    ep_dir = os.path.join(ROOT, "episodes", args.episode)
+    script = json.load(open(os.path.join(ep_dir, "script.json")))
+    video_raw = os.path.join(ep_dir, "output", "video_raw.mp4")
+    master_wav = os.path.join(ep_dir, "audio", "master_mix.wav")
+    final_mp4 = os.path.join(ep_dir, "output", "final_video.mp4")
+    qa_path = os.path.join(ep_dir, "qa", "qa_report.json")
+    os.makedirs(os.path.dirname(final_mp4), exist_ok=True)
+    os.makedirs(os.path.dirname(qa_path), exist_ok=True)
+
+    # 1. Mux final_video.mp4 (-c:v copy + AAC 192k 48kHz stereo + faststart)
+    print("Muxing final_video.mp4...", flush=True)
     subprocess.run([
-        "ffmpeg", "-y",
-        "-i", VIDEO_RAW,
-        "-i", MASTER_WAV,
-        "-map", "0:v:0",
-        "-map", "1:a:0",
-        "-c:v", "copy",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        "-ar", "48000",
-        "-ac", "2",
-        "-movflags", "+faststart",
-        "-shortest",
-        FINAL_MP4,
+        "ffmpeg", "-y", "-i", video_raw, "-i", master_wav,
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", "-shortest", final_mp4,
     ], check=True)
 
-    # 2. ffprobe inspection
-    probe_out, _ = run_capture([
-        "ffprobe", "-v", "error",
-        "-show_format", "-show_streams",
-        "-of", "json", FINAL_MP4,
+    # 2. ffprobe video & audio stream metadata
+    probe_out, _ = run_cap([
+        "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", final_mp4
     ])
     probe = json.loads(probe_out)
-    v_stream = next(s for s in probe["streams"] if s["codec_type"] == "video")
-    a_stream = next(s for s in probe["streams"] if s["codec_type"] == "audio")
+    vs = next(s for s in probe["streams"] if s["codec_type"] == "video")
+    aus = next(s for s in probe["streams"] if s["codec_type"] == "audio")
 
-    width = int(v_stream["width"])
-    height = int(v_stream["height"])
-    pix_fmt = v_stream["pix_fmt"]
-    v_codec = v_stream["codec_name"]
-    fps_num, fps_den = map(int, v_stream["r_frame_rate"].split("/"))
-    fps = round(fps_num / fps_den, 3)
-    v_dur = float(v_stream.get("duration") or probe["format"]["duration"])
+    w, h = int(vs["width"]), int(vs["height"])
+    pix_fmt, v_codec = vs["pix_fmt"], vs["codec_name"]
+    fn, fd = map(int, vs["r_frame_rate"].split("/"))
+    fps = round(fn / fd, 3)
+    v_dur = float(vs.get("duration") or probe["format"]["duration"])
 
-    a_codec = a_stream["codec_name"]
-    sample_rate = int(a_stream["sample_rate"])
-    channels = int(a_stream["channels"])
-    a_dur = float(a_stream.get("duration") or probe["format"]["duration"])
+    a_codec, sr, ch = aus["codec_name"], int(aus["sample_rate"]), int(aus["channels"])
+    a_dur = float(aus.get("duration") or probe["format"]["duration"])
 
-    # 3. Full-track volumedetect
-    _, vol_err = run_capture([
-        "ffmpeg", "-i", FINAL_MP4, "-af", "volumedetect", "-f", "null", "-"
+    # 3. Full-track volumedetect & integrated LUFS
+    _, vol_err = run_cap(["ffmpeg", "-i", final_mp4, "-af", "volumedetect", "-f", "null", "-"])
+    max_vol, mean_vol = parse_vol(vol_err)
+
+    _, ln_err = run_cap([
+        "ffmpeg", "-i", final_mp4, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"
     ])
-    max_vol, mean_vol = parse_volumedetect(vol_err)
+    m_ln = re.search(r'\{\s*"input_i"[\s\S]*?\}', ln_err)
+    lufs_i = float(json.loads(m_ln.group(0))["input_i"]) if m_ln else None
 
-    # 4. Dead-air silence verification at exact narrator-slip lamp dip window
-    slip_win = next(w for w in script["dead_air_windows"] if w["reason"] == "narrator_slip_lamp_dip")
-    check_start = slip_win["start_sec"] + 0.12
-    check_dur = max(0.5, (slip_win["end_sec"] - slip_win["start_sec"]) - 0.24)
-    _, slip_err = run_capture([
-        "ffmpeg", "-ss", f"{check_start:.3f}", "-t", f"{check_dur:.3f}",
-        "-i", FINAL_MP4, "-af", "volumedetect", "-f", "null", "-"
-    ])
-    slip_max_vol, slip_mean_vol = parse_volumedetect(slip_err)
+    # 4. True Dead-Air Silence Check on EVERY window in dead_air_windows
+    da_results = []
+    all_da_silent = True
+    for win in script["dead_air_windows"]:
+        cs = float(win["start_sec"]) + 0.14
+        cd = max(0.4, (float(win["end_sec"]) - float(win["start_sec"])) - 0.28)
+        _, derr = run_cap([
+            "ffmpeg", "-ss", f"{cs:.3f}", "-t", f"{cd:.3f}",
+            "-i", final_mp4, "-af", "volumedetect", "-f", "null", "-"
+        ])
+        dmax, dmean = parse_vol(derr)
+        ok = dmean is not None and dmean <= -60.0
+        if not ok:
+            all_da_silent = False
+        da_results.append({
+            "reason": win["reason"], "scene_id": win["scene_id"],
+            "window_sec": [win["start_sec"], win["end_sec"]],
+            "max_db": dmax, "mean_db": dmean, "passed": ok,
+        })
 
-    # 5. Determinism scan: zero Math.random() in any .ts / .tsx source file
-    math_random_hits = []
-    for base in [os.path.join(ROOT, "src"), os.path.join(EP_DIR, "src")]:
-        for dirpath, _, filenames in os.walk(base):
-            for fn in filenames:
+    # 5. Visual Sanity / Blank-Frame Guard: 1 mid-scene frame per scene -> 0.015 <= mean_luma <= 0.45
+    luma_results = []
+    all_luma_ok = True
+    for sc in script["scenes"]:
+        mid_t = float(sc["start_sec"]) + float(sc["duration_sec"]) * 0.50
+        raw = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-ss", f"{mid_t:.3f}", "-i", final_mp4,
+            "-frames:v", "1", "-vf", "scale=320:180,format=gray", "-f", "rawvideo", "-"
+        ])
+        arr = np.frombuffer(raw, dtype=np.uint8)
+        mean_luma = float(np.mean(arr) / 255.0) if arr.size else 0.0
+        ok = 0.015 <= mean_luma <= 0.45
+        if not ok:
+            all_luma_ok = False
+        luma_results.append({"scene_id": sc["id"], "t_sec": round(mid_t, 2), "mean_luma": round(mean_luma, 4), "passed": ok})
+
+    # 6. Code-Only Determinism Scan (comments stripped)
+    rand_hits = []
+    for base in [os.path.join(ROOT, "src"), os.path.join(ep_dir, "src")]:
+        for dp, _, fns in os.walk(base):
+            for fn in fns:
                 if fn.endswith((".ts", ".tsx")):
-                    fp = os.path.join(dirpath, fn)
-                    txt = open(fp).read()
-                    if "Math.random" in txt:
-                        math_random_hits.append(os.path.relpath(fp, ROOT))
+                    fp = os.path.join(dp, fn)
+                    clean = strip_ts_comments(open(fp).read())
+                    if "Math.random" in clean:
+                        rand_hits.append(os.path.relpath(fp, ROOT))
 
-    report = {
-        "final_video": os.path.relpath(FINAL_MP4, ROOT),
-        "file_size_bytes": os.path.getsize(FINAL_MP4),
-        "video": {
-            "codec": v_codec,
-            "pixel_format": pix_fmt,
-            "width": width,
-            "height": height,
-            "fps": fps,
-            "duration_sec": round(v_dur, 3),
-        },
-        "audio": {
-            "codec": a_codec,
-            "sample_rate_hz": sample_rate,
-            "channels": channels,
-            "duration_sec": round(a_dur, 3),
-            "max_volume_db": max_vol,
-            "mean_volume_db": mean_vol,
-        },
-        "narrator_slip_dead_air": {
-            "window_sec": [slip_win["start_sec"], slip_win["end_sec"]],
-            "checked_max_volume_db": slip_max_vol,
-            "checked_mean_volume_db": slip_mean_vol,
-        },
-        "determinism": {
-            "math_random_occurrences": len(math_random_hits),
-            "files": math_random_hits,
-        },
-        "checks": {},
-    }
+    # 7. Zero Leaked Secrets Scan across tracked repo files
+    secret_patterns = [
+        re.compile(r"sk-fish-[A-Za-z0-9_\-]{12,}"),
+        re.compile(r"FREESOUND_API_KEY\s*=\s*['\"][A-Za-z0-9]{20,}['\"]"),
+        re.compile(r"FISH_AUDIO_API_KEY\s*=\s*['\"][A-Za-z0-9_\-]{20,}['\"]"),
+    ]
+    secret_hits = []
+    for dp, dns, fns in os.walk(ROOT):
+        dns[:] = [d for d in dns if d not in (".git", "node_modules", "__pycache__")]
+        for fn in fns:
+            if fn.endswith((".ts", ".tsx", ".py", ".json", ".yml", ".yaml", ".md", ".txt", ".srt")):
+                fp = os.path.join(dp, fn)
+                try:
+                    txt = open(fp, errors="ignore").read()
+                except Exception:
+                    continue
+                for pat in secret_patterns:
+                    if pat.search(txt):
+                        secret_hits.append(os.path.relpath(fp, ROOT))
+                        break
+
+    # 8. Prior Gates 0, A, B verification
+    report = json.load(open(qa_path)) if os.path.exists(qa_path) else {}
+    g0_ok = bool(report.get("gate_0_script_lint", {}).get("passed", False))
+    ga_ok = bool(report.get("gate_a_geometry_ik", {}).get("passed", False))
+    gb_ok = bool(report.get("gate_b_spline_sweep", {}).get("passed", False))
 
     checks = {
-        "resolution_1920x1080": (width == 1920 and height == 1080),
+        "gate_0_passed": g0_ok,
+        "gate_a_passed": ga_ok,
+        "gate_b_passed": gb_ok,
+        "resolution_1920x1080": (w == 1920 and h == 1080),
         "fps_30": (abs(fps - 30.0) < 0.01),
         "video_h264_yuv420p": (v_codec == "h264" and pix_fmt == "yuv420p"),
-        "audio_aac_48k_stereo": (a_codec == "aac" and sample_rate == 48000 and channels == 2),
-        "duration_in_430_to_530": (270.0 <= v_dur <= 330.0),
-        "av_duration_sync": (abs(v_dur - a_dur) <= 0.25),
+        "runtime_270_to_330": (270.0 <= v_dur <= 330.0),
+        "audio_aac_48k_stereo": (a_codec == "aac" and sr == 48000 and ch == 2),
+        "av_sync_le_0_20s": (abs(v_dur - a_dur) <= 0.20),
         "no_clipping_max_le_minus_1db": (max_vol is not None and max_vol <= -1.0),
-        "dead_air_narrator_slip_silent": (slip_mean_vol is not None and slip_mean_vol <= -60.0),
-        "zero_math_random": (len(math_random_hits) == 0),
+        "lufs_minus_14_pm_0_8": (lufs_i is not None and abs(lufs_i - (-14.0)) <= 0.8),
+        "all_dead_air_windows_le_minus_60db": all_da_silent,
+        "visual_sanity_luma_0_015_to_0_45": all_luma_ok,
+        "zero_math_random_in_code": (len(rand_hits) == 0),
+        "zero_leaked_secrets": (len(secret_hits) == 0),
     }
-    report["checks"] = checks
-    report["all_passed"] = all(checks.values())
 
-    with open(QA_REPORT, "w") as f:
-        json.dump(report, f, indent=2)
+    report["gate_c_final_qa"] = {
+        "passed": all(checks.values()),
+        "error_count": sum(1 for v in checks.values() if not v),
+        "final_video": os.path.relpath(final_mp4, ROOT),
+        "file_size_bytes": os.path.getsize(final_mp4),
+        "video": {"codec": v_codec, "pix_fmt": pix_fmt, "width": w, "height": h, "fps": fps, "duration_sec": round(v_dur, 3)},
+        "audio": {"codec": a_codec, "sample_rate": sr, "channels": ch, "duration_sec": round(a_dur, 3),
+                  "max_volume_db": max_vol, "mean_volume_db": mean_vol, "integrated_lufs": lufs_i},
+        "dead_air_checks": da_results,
+        "visual_sanity_luma": luma_results,
+        "determinism_hits": rand_hits,
+        "leaked_secret_hits": secret_hits,
+        "checks": checks,
+    }
+    report["all_gates_passed"] = report["gate_c_final_qa"]["passed"]
 
-    print(json.dumps(report, indent=2))
-    if not report["all_passed"]:
-        print("QA VERIFICATION FAILED!", file=sys.stderr)
+    json.dump(report, open(qa_path, "w"), indent=2)
+    # Also copy qa_report.json to output/qa_report.json for Release packaging
+    json.dump(report, open(os.path.join(ep_dir, "output", "qa_report.json"), "w"), indent=2)
+
+    print(json.dumps(report["gate_c_final_qa"], indent=2))
+    if not report["all_gates_passed"]:
+        print("GATE C QA VERIFICATION FAILED!", file=sys.stderr)
         sys.exit(1)
-    print("ALL MANDATORY QA CHECKS PASSED!")
+    print("ALL 4 GATES (0, A, B, C) PASSED WITH 0 ERRORS!")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Composition } from 'remotion';
-import scriptData from '../episodes/hallway-lag/script.json';
-import { EpisodeComposition } from '../episodes/hallway-lag/src/EpisodeComposition';
-import { PreviewV6Composition } from '../episodes/preview-v6/src/PreviewV6Composition';
+import { Composition, Still } from 'remotion';
+import scriptData from '../episodes/fridge-stops-humming/script.json';
+import { EpisodeComposition } from '../episodes/fridge-stops-humming/src/EpisodeComposition';
+import { TeaserShortComposition } from '../episodes/fridge-stops-humming/src/TeaserShortComposition';
+import { ThumbnailA, ThumbnailB } from '../episodes/fridge-stops-humming/src/ThumbnailComposition';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,15 +15,18 @@ export const RemotionRoot: React.FC = () => {
         fps={scriptData.fps}
         width={scriptData.width}
         height={scriptData.height}
+        defaultProps={{ showDebugLabels: false }}
       />
       <Composition
-        id="PreviewV6"
-        component={PreviewV6Composition}
-        durationInFrames={450}
+        id="TeaserShortComposition"
+        component={TeaserShortComposition}
+        durationInFrames={1050}
         fps={30}
-        width={1920}
-        height={1080}
+        width={1080}
+        height={1920}
       />
+      <Still id="ThumbnailA" component={ThumbnailA} width={1280} height={720} />
+      <Still id="ThumbnailB" component={ThumbnailB} width={1280} height={720} />
     </>
   );
 };
