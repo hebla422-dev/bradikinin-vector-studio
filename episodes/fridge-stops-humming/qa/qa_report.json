@@ -47,5 +47,158 @@
       "max_hip_step_0_1s_px": 19.41,
       "max_hold_foot_slide_px": 0
     }
-  }
+  },
+  "gate_c_final_qa": {
+    "passed": true,
+    "error_count": 0,
+    "final_video": "episodes/fridge-stops-humming/output/final_video.mp4",
+    "file_size_bytes": 52667347,
+    "video": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "duration_sec": 301.967
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_sec": 302.066,
+      "max_volume_db": -1.4,
+      "mean_volume_db": -17.3,
+      "integrated_lufs": -14.01
+    },
+    "dead_air_checks": [
+      {
+        "reason": "live_update_lamp_dip",
+        "scene_id": "Scene10_LiveUpdate",
+        "window_sec": [
+          203.502,
+          205.502
+        ],
+        "max_db": -91.0,
+        "mean_db": -91.0,
+        "passed": true
+      },
+      {
+        "reason": "final_reveal_silence",
+        "scene_id": "Scene14_RevealC_HiddenPurpose",
+        "window_sec": [
+          298.4365,
+          302.1333
+        ],
+        "max_db": -91.0,
+        "mean_db": -91.0,
+        "passed": true
+      }
+    ],
+    "visual_sanity_luma": [
+      {
+        "scene_id": "Scene01_ColdOpen",
+        "t_sec": 10.27,
+        "mean_luma": 0.1003,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene02_CountToFive",
+        "t_sec": 29.9,
+        "mean_luma": 0.0991,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene03_Rule1Stairs",
+        "t_sec": 52.15,
+        "mean_luma": 0.0897,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene04_Rule2WarmMug",
+        "t_sec": 76.27,
+        "mean_luma": 0.0878,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene05_Rule3OldDog",
+        "t_sec": 99.68,
+        "mean_luma": 0.0896,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene06_Rule4DimLamp",
+        "t_sec": 124.17,
+        "mean_luma": 0.0969,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene07_Rule5WarmKnob",
+        "t_sec": 147.57,
+        "mean_luma": 0.0894,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene08_ColdPillow",
+        "t_sec": 169.32,
+        "mean_luma": 0.0985,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene09_SimpleProof",
+        "t_sec": 189.28,
+        "mean_luma": 0.085,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene10_LiveUpdate",
+        "t_sec": 210.17,
+        "mean_luma": 0.0985,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene11_FalseRelief",
+        "t_sec": 236.8,
+        "mean_luma": 0.0985,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene12_RevealA_QuietMorning",
+        "t_sec": 259.38,
+        "mean_luma": 0.1211,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene13_RevealB_TwoMugs",
+        "t_sec": 275.5,
+        "mean_luma": 0.1082,
+        "passed": true
+      },
+      {
+        "scene_id": "Scene14_RevealC_HiddenPurpose",
+        "t_sec": 293.12,
+        "mean_luma": 0.087,
+        "passed": true
+      }
+    ],
+    "determinism_hits": [],
+    "leaked_secret_hits": [],
+    "checks": {
+      "gate_0_passed": true,
+      "gate_a_passed": true,
+      "gate_b_passed": true,
+      "resolution_1920x1080": true,
+      "fps_30": true,
+      "video_h264_yuv420p": true,
+      "runtime_270_to_330": true,
+      "audio_aac_48k_stereo": true,
+      "av_sync_le_0_20s": true,
+      "no_clipping_max_le_minus_1db": true,
+      "lufs_minus_14_pm_0_8": true,
+      "all_dead_air_windows_le_minus_60db": true,
+      "visual_sanity_luma_0_015_to_0_45": true,
+      "zero_math_random_in_code": true,
+      "zero_leaked_secrets": true
+    }
+  },
+  "all_gates_passed": true
 }

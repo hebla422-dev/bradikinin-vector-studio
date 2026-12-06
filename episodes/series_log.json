@@ -9,8 +9,28 @@
       "ending_type": "Scale Reveal",
       "mid_turn": "Quiet Narrator Slip",
       "anchor": "child_at_drywall",
-      "rooms": ["hallway", "bedroom", "front_window"],
+      "rooms": [
+        "hallway",
+        "bedroom",
+        "front_window"
+      ],
       "closing_line": "Wait for the nine o'clock meter crew."
+    },
+    {
+      "episode_slug": "fridge-stops-humming",
+      "title": "If the Fridge Stops Humming After 2 AM",
+      "date": "2026-12-06",
+      "ending_type": "Hidden Purpose",
+      "mid_turn": "Live Rule Update + Simple Proof",
+      "anchor": "old_dog_at_stairs",
+      "rooms": [
+        "bedroom",
+        "stairwell",
+        "kitchen",
+        "basement_door",
+        "back_window"
+      ],
+      "closing_line": "It just needed a few quiet nights to learn your morning, before it stops waiting for the fridge."
     }
   ]
 }
